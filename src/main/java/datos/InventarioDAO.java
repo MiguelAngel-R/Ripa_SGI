@@ -8,8 +8,8 @@ public class InventarioDAO {
     
     Inventario inventario;
     
-    
-    public void ListarInventario(){
+    //metodo para obtener el listado de los insumos del inventario
+    public List<Inventario> ListarInventario(){
         //declaracion de las variables locales
         Connection conn = null;
         PreparedStatement stmt = null;
@@ -43,7 +43,61 @@ public class InventarioDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace(System.out);
             }
-        }       
+        } 
+        return listaInventario;
+    }    
+    
+    //metodo para actualizar insumos en la base de datos
+    public void actualizarInventario(Inventario inventario){
+        //declaracion de variables
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        
+        try {
+            //inicializacion de la conexion
+            conn = Conexion.getConetion();
+            stmt = conn.prepareStatement("");
+            //se envian los argumentos para la busqueda en la base de datos
+            stmt.setString(1, inventario.getNombreInsumo());
+            stmt.setInt(2, inventario.getStockInsumo());
+            stmt.setInt(3, inventario.getPrecioInsumo());
+            stmt.executeUpdate();
+        } catch (SQLException ex) {
+            ex.printStackTrace(System.out);
+        }finally{
+            try {
+                //se cierra la conexion con la base de datos
+                Conexion.close(stmt);
+                Conexion.close(conn);
+            } catch (SQLException ex) {
+                ex.printStackTrace(System.out);
+            }
+        }
     }
     
+    //metodo para eliminar insumos en la base de datos
+    public void eliminarInsumo(int idInsumo){
+        //declaracion de las variables
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        
+        try {
+            //inicializacion de la conexion con la base de datos
+            conn = Conexion.getConetion();
+            stmt = conn.prepareStatement("");
+            //se envian los argumetos para la busqueda del dato en la base de datos
+            stmt.setInt(1, idInsumo);
+            stmt.executeUpdate();
+        } catch (SQLException ex) {
+            ex.printStackTrace(System.out);
+        }finally{
+            try {
+                //se cierra la conexion con la base de datos
+                Conexion.close(stmt);
+                Conexion.close(conn);
+            } catch (SQLException ex) {
+                ex.printStackTrace(System.out);
+            }
+        }        
+    }    
 }
