@@ -1,4 +1,5 @@
-package ClasesObjeto;
+package Procesos;
+import ClasesObjeto.Venta;
 import java.util.List;
 
 
