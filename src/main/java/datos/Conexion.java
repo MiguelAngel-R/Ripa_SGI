@@ -6,7 +6,7 @@ import java.sql.*;
 public class Conexion {
     //variables de conexion con la base de Conexion 
     
-    private static final String URL = "jdbc:mysql://localhost:3306/test?useSSL=false&useTimezone=true&serverTimezone=UTC&allowPublickeyRetrieval=true&";
+    private static final String URL = "jdbc:mysql://localhost:3306/test?useSSL=false&useTimezone=true&serverTimezone=UTC&allowPublickeyRetrieval=true";
     private static final String SQL_USER = "root";
     private static final String SQL_PASSWORD = "1001";
     
