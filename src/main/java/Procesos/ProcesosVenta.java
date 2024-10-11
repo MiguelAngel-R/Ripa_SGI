@@ -5,37 +5,50 @@ import java.util.List;
 
 public class ProcesosVenta {
     
-    private Venta venta;
     private List<Venta> ventas;
     
     public void ProcesosVenta()
     {
-    
+        
     }
     
-    public void nuevaVenta()
+    public void nuevaVenta(Venta venta)
     {
-    
+        ventas.add(venta);
     }
     
-    public void guardarVenta()
+    public void guardarVenta(Venta venta)
     {
-    
+        
     }
     
-    public void verificarEstados()
+    public void verificarEstados(int idMesa)
     {
-    
+        for (Venta venta : ventas) {
+            if (true) {
+            }
+
+        }
+            
     }
     
-    public void actualizarVenta(int idVenta)
+    public void actualizarVenta(Venta venta, int posicion)
     {
-    
+        this.ventas.set(posicion, venta);
+        if (verificarEstadoVenta(posicion)) {
+            this.guardarVenta(venta);
+        }
     }
     
-    public boolean verificarEstadoVenta()
+    public boolean verificarEstadoVenta(int posicion)
     {
-    return true;
+        
+        if (ventas.get(posicion).getEstado().equalsIgnoreCase("pagado")) {
+            return true;
+        }
+        else{
+            return false;
+        }
     }
     
     
