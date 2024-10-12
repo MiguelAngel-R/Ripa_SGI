@@ -45,7 +45,34 @@ public class InventarioDAO {
             }
         } 
         return listaInventario;
-    }    
+    }   
+    
+    public void insertarInsumo(Inventario inventario, String proveedor){
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        
+        try {
+            //inicializacion de la conexion
+            conn = Conexion.getConetion();
+            stmt = conn.prepareStatement("");
+            //se envian los argumentos para la busqueda en la base de datos
+            stmt.setString(1, inventario.getNombreInsumo());
+            stmt.setInt(2, inventario.getStockInsumo());
+            stmt.setInt(3, inventario.getPrecioInsumo());
+            stmt.setString(4, proveedor);
+            stmt.executeUpdate();
+        } catch (SQLException ex) {
+            ex.printStackTrace(System.out);
+        }finally{
+            try {
+                //se cierra la conexion con la base de datos
+                Conexion.close(stmt);
+                Conexion.close(conn);
+            } catch (SQLException ex) {
+                ex.printStackTrace(System.out);
+            }
+        }
+    }
     
     //metodo para actualizar insumos en la base de datos
     public void actualizarInventario(Inventario inventario){

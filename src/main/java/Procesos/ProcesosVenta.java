@@ -1,5 +1,6 @@
 package Procesos;
 import ClasesObjeto.Venta;
+import datos.VentaDAO;
 import java.util.List;
 
 
@@ -19,7 +20,8 @@ public class ProcesosVenta {
     
     public void guardarVenta(Venta venta)
     {
-        
+       VentaDAO ventaDAO = new VentaDAO();
+       ventaDAO.guardarVenta(venta);
     }
     
     public void verificarEstados(int idMesa)
