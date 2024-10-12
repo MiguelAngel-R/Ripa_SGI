@@ -1,6 +1,8 @@
 package main;
 
+import ClasesObjeto.Empleado;
 import ClasesObjeto.Usuario;
+import datos.EmpleadoDAO;
 import datos.UsuarioDAO;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,12 +15,12 @@ public class Ripa_SGI {
         System.out.println("Inicio de proyectio RIPA desde perfil Anderson");
         System.out.println("cambio miguel");
         
-                UsuarioDAO usuarioDAO = new UsuarioDAO();
-        List<Usuario> usuarios = new ArrayList<>();
-        for (Usuario usuario : usuarios) {
-            System.out.println("Usuario: " + usuario.getUsuario());
-            System.out.println("Contraseña: " + usuario.getContraseña());
-            System.out.println("Rol: " + usuario.getRoll());     
+        EmpleadoDAO empleadoDao = new EmpleadoDAO();
+        List<Empleado> empleados = empleadoDao.Listar();
+        for (Empleado empleado : empleados) {
+            System.out.println("empleado: " + (empleados.indexOf(empleado) + 1));
+            System.out.println(empleado.getNombre());    
+            System.out.println(empleado.getApellidos());
         }
     }
 }

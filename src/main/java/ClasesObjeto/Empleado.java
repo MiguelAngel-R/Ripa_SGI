@@ -1,5 +1,6 @@
 package ClasesObjeto;
-import java.util.Date;
+import java.sql.Date;
+
 
 
 public class Empleado {
@@ -11,6 +12,7 @@ public class Empleado {
     private int edad;
     private String telefono;
     private Date fechaIngreso;
+    private String puesto;
 
     public int getCodigo() {
         return codigo;
@@ -67,5 +69,12 @@ public class Empleado {
     public void setFechaIngreso(Date fechaIngreso) {
         this.fechaIngreso = fechaIngreso;
     }
-    
+
+    public String getPuesto() {
+        return puesto;
+    }
+
+    public void setPuesto(String puesto) {
+        this.puesto = puesto;
+    }  
 }
