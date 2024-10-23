@@ -4,12 +4,11 @@ package datos;
 import ClasesObjeto.Empleado;
 import java.sql.*;
 import java.util.*;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+
 
 public class EmpleadoDAO {
     
-    
+    //metodo que permite listar todos los empleados 
     public List<Empleado> Listar(){
         List<Empleado> empleados = new ArrayList<>();
         Empleado empleado;
@@ -39,6 +38,7 @@ public class EmpleadoDAO {
         } catch (SQLException ex) {
             ex.printStackTrace(System.out);
         }finally{
+            //se cierra la conexion con la DB
             try {
                 Conexion.close(rs);
                 Conexion.close(stmt);
@@ -50,43 +50,67 @@ public class EmpleadoDAO {
         return empleados;
     }
     
+    //permite ingresar un nuevo empleado a la base de datos
     public void insertarEmpleado(Empleado empleado){
+        // declaracion de variables
         Connection conn = null;
         PreparedStatement stmt = null;
         
+        
         try {
+            //inicio de la conexion 
             conn = Conexion.getConetion();
             stmt = conn.prepareStatement("");
+            
+            //se cargan los datos a enviar
             stmt.setInt(1, empleado.getCodigo());
             stmt.setInt(2, empleado.getCedula());
             stmt.setString(3, empleado.getNombre());
             stmt.setString(4, empleado.getApellidos());
             stmt.setInt(5, empleado.getEdad());
             stmt.setDate(6, empleado.getFechaIngreso());
+            //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
         } catch (SQLException ex) {
-            Logger.getLogger(EmpleadoDAO.class.getName()).log(Level.SEVERE, null, ex);
+            ex.printStackTrace(System.out);
+        }
+        finally{
+            //cierra la conexion con la base de datos
+            try {
+                Conexion.close(stmt);
+                Conexion.close(conn);
+            } catch (SQLException ex) {
+                ex.printStackTrace(System.out);
+            }
         }
     }
 
     
+    //permite actualizar los datos de un empleado
     public void actualizarEmpleado(Empleado empleado){
+        //declaracion de las variables
         Connection conn = null;
         PreparedStatement stmt = null;
         
         try {
+            //incio de la conexion
             conn = Conexion.getConetion();
             stmt = conn.prepareStatement("");
+            
+            //se cargan los datos a enviar
             stmt.setInt(1, empleado.getCodigo());
             stmt.setInt(2, empleado.getCedula());
             stmt.setString(3, empleado.getNombre());
             stmt.setString(4, empleado.getApellidos());
             stmt.setInt(5, empleado.getEdad());
             stmt.setDate(6, empleado.getFechaIngreso());
+            
+            //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
         } catch (SQLException ex) {
             ex.printStackTrace(System.out);
         }finally{
+            //se cierra la conexion
             try {
                 Conexion.close(stmt);
                 Conexion.close(conn);
@@ -97,18 +121,26 @@ public class EmpleadoDAO {
     }
     
     
+    //permite eliminar un empleado de la base de datos
     public void eliminarEmpleado(int codigo){
+        //declaracion de las variables
         Connection conn = null;
         PreparedStatement stmt = null;
         
         try {
+            //inicio de la conexion
             conn = Conexion.getConetion();
             stmt = conn.prepareStatement("");
+            
+            //se cargan los datos a enviar
             stmt.setInt(1, codigo);
+            
+            //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
         } catch (SQLException ex) {
             ex.printStackTrace();
         }finally{
+            //se cierra la conexion con la DB
             try {
                 Conexion.close(stmt);
                 Conexion.close(conn);

@@ -8,43 +8,48 @@ public class ProcesosVenta {
     
     private List<Venta> ventas;
     
-    public void ProcesosVenta()
-    {
+    public void ProcesosVenta(){
         
     }
     
-    public void nuevaVenta(Venta venta)
-    {
+    //guarda una nueva venta en la lista de ventas
+    public void nuevaVenta(Venta venta){
         ventas.add(venta);
     }
     
-    public void guardarVenta(Venta venta)
-    {
+    //guarda una venta en la base de datos
+    public void guardarVenta(Venta venta){
+       //se crea un objeto de la clase VentaDAO
        VentaDAO ventaDAO = new VentaDAO();
+       //se guarda una venta
        ventaDAO.guardarVenta(venta);
     }
     
-    public void verificarEstados(int idMesa)
-    {
-        for (Venta venta : ventas) {
-            if (true) {
-            }
-
-        }
-            
-    }
+//    //verifica el estado de la venta
+//    public void verificarEstados(int idMesa){
+//        for (Venta venta : ventas) {
+//            if (true) {
+//            }
+//
+//        }
+//            
+//    }
     
-    public void actualizarVenta(Venta venta, int posicion)
-    {
+    //actualiza una venta ya generada
+    public void actualizarVenta(Venta venta, int posicion){
+        //cambia el objeto ya guardado con el nuevo objeto actualizado
         this.ventas.set(posicion, venta);
+        //se verifica si la venta ya esta paga
         if (verificarEstadoVenta(posicion)) {
+            //se guarda la venta por medio del metodo guardarVenta
             this.guardarVenta(venta);
         }
     }
     
-    public boolean verificarEstadoVenta(int posicion)
-    {
+    //metodo que permite verificar si una venta ya esta paga
+    public boolean verificarEstadoVenta(int posicion){
         
+        //se verifica el estado de la venta y se envia una respuesta
         if (ventas.get(posicion).getEstado().equalsIgnoreCase("pagado")) {
             return true;
         }

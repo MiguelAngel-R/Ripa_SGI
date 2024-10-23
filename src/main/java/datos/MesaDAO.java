@@ -12,6 +12,7 @@ public class MesaDAO {
     Mesa mesa;
     
     
+    //permite listar las mesas
     public void listarEstados(){
         //declaracion de las variables locales
         Connection conn = null;
@@ -44,7 +45,7 @@ public class MesaDAO {
         }
     }
     
-    
+    //permite actualizar el estado de una mesa
     public void actualizarEstado(){
         //declaracion de las variables locales
         Connection conn = null;

@@ -47,6 +47,7 @@ public class InventarioDAO {
         return listaInventario;
     }   
     
+    //metodo para insertar un nuevo insumo a la DB
     public void insertarInsumo(Inventario inventario, String proveedor){
         Connection conn = null;
         PreparedStatement stmt = null;
