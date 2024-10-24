@@ -1,5 +1,6 @@
 package ClasesObjeto;
 import java.sql.Date;
+import java.util.Calendar;
 import java.util.List;
 
 
@@ -12,7 +13,12 @@ public class Venta {
     private Date fecha;
     private Mesa mesa;
     private Empleado vendedor;
+    private Calendar fech;
 
+    public Venta(){
+        fech.setTime(fecha);
+    }
+    
     public int getIdVenta() {
         return idVenta;
     }
@@ -68,4 +74,9 @@ public class Venta {
     public void setVendedor(Empleado vendedor) {
         this.vendedor = vendedor;
     }
+
+    public Calendar getFech() {
+        return fech;
+    }   
+    
 }

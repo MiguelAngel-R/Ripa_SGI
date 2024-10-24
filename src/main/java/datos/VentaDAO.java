@@ -14,6 +14,8 @@ import java.util.List;
 
 public class VentaDAO {
     
+    public List<Venta> ventas = new ArrayList<>();    
+    
     //metodo para guardar una venta en la DB
     public void guardarVenta(Venta venta){
         //declaracion de variables
@@ -78,7 +80,6 @@ public class VentaDAO {
     //metodo que permite listar las ventas
     public void listarVentas(){
         //declaracion de variables
-        List<Venta> ventas = new ArrayList<>();
         Venta venta = null;
         Empleado vendedor;
         int totalVenta = 0;
@@ -106,7 +107,7 @@ public class VentaDAO {
                 
                 //se carga el objeto de la venta a la lista de ventas
                 venta.setVendedor(vendedor);
-                ventas.add(venta);
+                this.ventas.add(venta);
             }
         } catch (SQLException ex) {
             ex.printStackTrace(System.out);
@@ -116,16 +117,9 @@ public class VentaDAO {
                 Conexion.close(stmt);
                 Conexion.close(conn);
                 //se recorre la lista de ventas para cargarle a cada venta la lista de productos asociados con esta
-                for (Venta item : ventas) {
-                    //se recupera la lista de productos asiados y se cargan a la venta
+                for (Venta item : this.ventas) {
+                    //se recupera la lista de productos asociados y se cargan a la venta
                     item.setProductos(obtenerProductosVenta(item.getIdVenta()));
-                    //se recorre la lista de productos para obtener el valor y la cantidad de cada uno
-                    for (Producto producto : venta.getProductos()) {
-                        //se suman los valores de dichos productos
-                        totalVenta += (producto.getPrecioProducto() * producto.getStrockProducto());                    
-                    }                    
-                    //se carga el valor total de la venta a la venta
-                    item.setTotal(totalVenta);                
                 }
             } catch (SQLException ex) {
                 ex.printStackTrace(System.out);

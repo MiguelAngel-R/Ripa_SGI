@@ -1,4 +1,5 @@
 package Procesos;
+import ClasesObjeto.Producto;
 import ClasesObjeto.Venta;
 import datos.VentaDAO;
 import java.util.List;
@@ -12,9 +13,11 @@ public class ProcesosVenta {
         
     }
     
+    
     //guarda una nueva venta en la lista de ventas
-    public void nuevaVenta(Venta venta){
+    public void cargarVenta(Venta venta){
         ventas.add(venta);
+        this.calcularTotal(venta);  
     }
     
     //guarda una venta en la base de datos
@@ -37,6 +40,10 @@ public class ProcesosVenta {
     
     //actualiza una venta ya generada
     public void actualizarVenta(Venta venta, int posicion){
+        //se verifica si hay nuevos productos en la venta y se vuelve a calcular el total de la venta
+        if (this.ventas.get(posicion).getProductos().size() != venta.getProductos().size()) {
+            this.calcularTotal(venta);
+        }
         //cambia el objeto ya guardado con el nuevo objeto actualizado
         this.ventas.set(posicion, venta);
         //se verifica si la venta ya esta paga
@@ -58,7 +65,16 @@ public class ProcesosVenta {
         }
     }
     
-    
+    //metodo que permite calcular el total de la venta
+    public void calcularTotal(Venta venta){
+        int totalVenta = 0;
+        
+        for (Producto producto : venta.getProductos()) {
+            //se suman los valores de dichos productos
+            totalVenta += (producto.getPrecioProducto() * producto.getStrockProducto());            
+        }
+        venta.setTotal(totalVenta);
+    }
     
     
 }
