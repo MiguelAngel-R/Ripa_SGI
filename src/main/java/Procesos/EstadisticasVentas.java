@@ -3,6 +3,7 @@ package Procesos;
 
 import ClasesObjeto.Producto;
 import ClasesObjeto.Venta;
+import datos.ProductoDAO;
 import datos.VentaDAO;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -156,7 +157,7 @@ public class EstadisticasVentas {
         //se crea una instancia de la clase ProductoDAO
         ProductoDAO productoDao = new ProductoDAO();
         //se retorna la lista de todos los productos
-        return productoDao.ListarProductos;
+        return productoDao.listarProductos();
     }
     
     //metodo que permite ver las estadisticas de un producto respecto a las ventas de un año en especifico
