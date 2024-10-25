@@ -1,11 +1,14 @@
 package ClasesObjeto;
 
+import java.util.List;
+
 public class Inventario {
     
     private int idInsumo;
     private String nombreInsumo;
     private String marcaInsumo;
     private int stockInsumo;
+    private List<Lote> lotes;
     private int precioInsumo;
 
     public int getIdInsumo() {
@@ -46,6 +49,14 @@ public class Inventario {
 
     public void setPrecioInsumo(int precioInsumo) {
         this.precioInsumo = precioInsumo;
+    }
+
+    public List<Lote> getLotes() {
+        return lotes;
+    }
+
+    public void setLotes(List<Lote> lotes) {
+        this.lotes = lotes;
     }
     
 }

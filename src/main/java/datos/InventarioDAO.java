@@ -1,8 +1,10 @@
 package datos;
 
 import ClasesObjeto.Inventario;
+import ClasesObjeto.Lote;
 import java.sql.*;
 import java.util.*;
+
 
 public class InventarioDAO {
     
@@ -26,8 +28,7 @@ public class InventarioDAO {
                 this.inventario = new Inventario();
                 this.inventario.setIdInsumo(rs.getInt("id_inventario"));
                 this.inventario.setNombreInsumo(rs.getString("nombre_inv"));
-                this.inventario.setMarcaInsumo(rs.getString("nombre"));
-                this.inventario.setStockInsumo(rs.getInt("stock_inv"));
+                this.inventario.setMarcaInsumo(rs.getString("nombre"));                
                 this.inventario.setPrecioInsumo(rs.getInt("precio_inv"));
                 listaInventario.add(inventario);
             }
@@ -40,6 +41,7 @@ public class InventarioDAO {
                 Conexion.close(rs);
                 Conexion.close(stmt);
                 Conexion.close(conn);
+                
             } catch (SQLException ex) {
                 ex.printStackTrace(System.out);
             }
@@ -73,6 +75,40 @@ public class InventarioDAO {
                 ex.printStackTrace(System.out);
             }
         }
+    }    
+    
+    private List<Lote> ObtenerCantidadInsumoPorLotes(int idInsumo){
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        List<Lote> lotes = new ArrayList<>();
+        Lote lote;
+        try {
+            conn = Conexion.getConetion();
+            stmt = conn.prepareStatement("");
+            rs = stmt.executeQuery();            
+            
+            while (rs.next()){  
+                lote = new Lote();
+                lote.setLote(rs.getInt("lote"));
+                lote.setFechaVencimiento(rs.getDate("fecha_vencimiento").toLocalDate());
+                lote.setCantidad(rs.getInt(rs.getInt("cantidad")));
+                lotes.add(lote);
+                
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace(System.out);
+        }finally{
+            try {
+                Conexion.close(rs);
+                Conexion.close(stmt);
+                Conexion.close(conn);
+            } catch (SQLException ex) {
+                ex.printStackTrace(System.out);
+            }
+        }
+        return lotes;
+        
     }
     
     //metodo para actualizar insumos en la base de datos
