@@ -102,7 +102,7 @@ public class VentaDAO {
                 //se cargan los datos de la DB a el objeto de la venta y el empleado
                 venta.setIdVenta(rs.getInt("id_venta"));
                 venta.setTotal(rs.getInt("total_venta"));
-                venta.setFecha(rs.getDate("fecha"));
+                venta.setFecha(rs.getDate("fecha").toLocalDate());
                 vendedor.setNombre(rs.getString("nombre"));
                 
                 //se carga el objeto de la venta a la lista de ventas

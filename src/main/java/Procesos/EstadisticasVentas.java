@@ -6,7 +6,6 @@ import ClasesObjeto.Venta;
 import datos.ProductoDAO;
 import datos.VentaDAO;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -47,9 +46,9 @@ public class EstadisticasVentas {
     //metodo que permite recuperar las ventas de cada año en sublistas
     private void OrganizarVentasPorAño(){
         //se obtiene el año inicial de ventas 
-        int[] añoInicial = {this.ventas.get(0).getFech().get(Calendar.YEAR)};        
+        int[] añoInicial = {this.ventas.get(0).getFecha().getYear()};        
         //se obtiene el año final de ventas 
-        int[] añoFinal = {this.ventas.get(this.ventas.size()-1).getFech().get(Calendar.YEAR)};
+        int[] añoFinal = {this.ventas.get(this.ventas.size()-1).getFecha().getYear()};
         
         //se llama el metodo que obtiene la lista de años con ventas para que genere la lista
         this.obtenerListaDeAños(añoInicial[0], añoFinal[0]);
@@ -63,7 +62,7 @@ public class EstadisticasVentas {
                     //se genera un stream sobre la lista principal, para hacer un filtrado por medio 
                     //de una funcion lambda que permite hacer una busqueda mas rapida segun la condicion
                     this.ventas.stream().filter(              
-                        (venta) -> venta.getFech().get(Calendar.YEAR) == añoInicial[0]
+                        (venta) -> venta.getFecha().getYear() == añoInicial[0]
                                      
                     //se genera una coleccion con las ventas que pasan el filtro y se cargan a la lista de ventas por año        
                     ).collect(Collectors.toList())
@@ -92,13 +91,13 @@ public class EstadisticasVentas {
         //creamos un bucle que permita iterar todas las listas de la lista ventasPorAño
         for (List<Venta> list : this.ventasPorAño) {
             //creamos una condicion que me permita ver si la sublista pertenece al año de entrada
-            if (list.get(0).getFech().get(Calendar.YEAR) == año) {
+            if (list.get(0).getFecha().getYear() == año) {
                 //creamos un bucle que itere todos los meses del vector meses
                 for (int mes = 0; mes < 12; mes++) {
                     //creamos un bucle que itere todas las ventas de la sublista 
                     for (Venta venta : list) {
                         //creamos una condicion que permita revisar si el mes de la venta es igual al de la variable mes
-                        if (venta.getFech().get(Calendar.MONTH) == mes) {
+                        if (venta.getFecha().getMonthValue() - 1 == mes) {
                             //contamos el valor de la venta ya que pertenece al mes incial
                             contadorVentasMes += venta.getTotal();
                         }else{
@@ -106,7 +105,7 @@ public class EstadisticasVentas {
                             totalMes = new ArrayList<>();
                             //se cargan los datos obtenidos del mes a la lista
                             totalMes.add(contadorVentasMes);
-                            totalMes.add(nombresMeses[list.indexOf(venta) - 1]);
+                            totalMes.add(nombresMeses[mes]);
                             //se carga la lista de los datos del mes a la lista de ventas por mes
                             totalPorMes.add(totalMes);
                             //se reinicia el contador para contabilizar las ventas del proximo mes
@@ -143,7 +142,7 @@ public class EstadisticasVentas {
             //se carga el total de cada año 
             totalAño.add(añoTotal);
             //se carga año 
-            totalAño.add(list.get(0).getFech().get(Calendar.YEAR));
+            totalAño.add(list.get(0).getFecha().getYear());
             
             //se carga la lista totalAño a la lista principal de todos los años
             totalPorAño.add(totalAño);
@@ -182,7 +181,7 @@ public class EstadisticasVentas {
         //este for permite capturar la lista ventas de un año en especifico
         for (List<Venta> listaVentas: this.ventasPorAño) {
             
-            if (listaVentas.get(0).getFech().get(Calendar.YEAR) == año) {
+            if (listaVentas.get(0).getFecha().getYear()== año) {
                 ventasDelAño = listaVentas;
                 break;
             }
@@ -227,8 +226,7 @@ public class EstadisticasVentas {
                     estadisticasProducto.add(totalVentaProducto);
                     //se guarda la lista que contiene los datos del producto en la lista de datos de cada producto
                     estadisticasPorProducto.add(estadisticasProducto);
-                }
-                
+                }                
             }
         }else{
             //si el año no tiene ventas se mostrara un mensaje
