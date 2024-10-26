@@ -13,7 +13,7 @@ public class UsuarioDAO {
     //metodos para el transpaso de los datos de los objetos a la base de datos 
     
     //permite la verificacion de un usuario en la base de datos
-    public List<Usuario> verificarUsuario(){
+    public List<Usuario> listarUsuarios(){
         //creacion de las variables
         Connection conn = null;
         PreparedStatement stmt = null;
@@ -50,22 +50,27 @@ public class UsuarioDAO {
     }
     
     //permite crear nuevos usuarios y guardarlos en la base de datos 
-    public void crearUsuario(Usuario usuario){
+    public String crearUsuario(Usuario usuario, int cod_empleado){
         //variables para la conexion
         Connection conn = null;
         PreparedStatement stmt= null;
+        String resultado = "";
         
         try {
             //inicializacion de la conexion 
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("insert into usuario(nombre_usuario, contraseña, rol) values (?, ?, ?) ");
+            stmt = conn.prepareStatement("call insertar_usuario(?, ?, ?, ?)");
             //se cargan los argumentos para enviar a la base de datos
             stmt.setString(1, usuario.getUsuario());
             stmt.setString(2, usuario.getContraseña());
-            stmt.setString(0, usuario.getRoll());
+            stmt.setString(3, usuario.getRoll());
+            stmt.setInt(4, cod_empleado);
+            
             stmt.executeUpdate();
+            resultado = "se creo el usuario, correctamente";
         } catch (SQLException ex) {
             ex.printStackTrace(System.out);
+            resultado = "no se pudo crear el usuario";
         }finally{
             //en este bloque se cierra la conexion con la base de datos
             try {
@@ -75,6 +80,7 @@ public class UsuarioDAO {
                 ex.printStackTrace();                
             }
         }
+        return resultado;
     }
     
     
@@ -108,7 +114,7 @@ public class UsuarioDAO {
     
     
     //permite eliminar un usuario en la base de datos
-    public void eliminarUsuario(Usuario usuario){
+    public void eliminarUsuario(Usuario usuario, int cod_empleado){
         //creacion de variables
         Connection conn = null;
         PreparedStatement stmt = null;
