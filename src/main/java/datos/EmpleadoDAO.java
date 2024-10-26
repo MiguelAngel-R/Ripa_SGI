@@ -4,7 +4,8 @@ package datos;
 import ClasesObjeto.Empleado;
 import java.sql.*;
 import java.util.*;
-
+import java.sql.Date;
+import java.time.LocalDate;
 
 public class EmpleadoDAO {
     
@@ -30,7 +31,7 @@ public class EmpleadoDAO {
                 empleado.setNombre(rs.getString("nombre"));
                 empleado.setApellidos(rs.getString("apellido"));
                 empleado.setEdad(rs.getInt("edad"));
-                empleado.setFechaIngreso(rs.getDate("fecha_ingreso"));
+                empleado.setFechaIngreso(rs.getDate("fecha_ingreso").toLocalDate());
                 empleado.setTelefono("");
                 empleado.setPuesto(rs.getString("puesto"));
                 empleados.add(empleado);
@@ -57,18 +58,20 @@ public class EmpleadoDAO {
         PreparedStatement stmt = null;
         
         
+        
         try {
             //inicio de la conexion 
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("call insertar_empleado(?, ?, ?, ?, ?, ?, ?);");
             
             //se cargan los datos a enviar
             stmt.setInt(1, empleado.getCodigo());
             stmt.setInt(2, empleado.getCedula());
             stmt.setString(3, empleado.getNombre());
             stmt.setString(4, empleado.getApellidos());
-            stmt.setInt(5, empleado.getEdad());
-            stmt.setDate(6, empleado.getFechaIngreso());
+            stmt.setInt(5, empleado.getEdad());            
+            stmt.setDate(6, Date.valueOf(empleado.getFechaIngreso()));
+            stmt.setString(7, empleado.getPuesto());
             //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
         } catch (SQLException ex) {
@@ -103,7 +106,7 @@ public class EmpleadoDAO {
             stmt.setString(3, empleado.getNombre());
             stmt.setString(4, empleado.getApellidos());
             stmt.setInt(5, empleado.getEdad());
-            stmt.setDate(6, empleado.getFechaIngreso());
+            stmt.setDate(6, Date.valueOf(empleado.getFechaIngreso()));
             
             //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
@@ -122,23 +125,25 @@ public class EmpleadoDAO {
     
     
     //permite eliminar un empleado de la base de datos
-    public void eliminarEmpleado(int codigo){
+    public String eliminarEmpleado(int codigo){
         //declaracion de las variables
         Connection conn = null;
         PreparedStatement stmt = null;
-        
+        String resultado = "";
         try {
             //inicio de la conexion
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("call eliminar_empleado(?);");
             
             //se cargan los datos a enviar
             stmt.setInt(1, codigo);
             
             //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
+            resultado = "se elimino correctamente el empleado con su usuario";
         } catch (SQLException ex) {
             ex.printStackTrace();
+            System.out.println("no se pudo eliminar el error");
         }finally{
             //se cierra la conexion con la DB
             try {
@@ -150,6 +155,7 @@ public class EmpleadoDAO {
             }
         }
         
+        return resultado;
     }
     
     
