@@ -1,5 +1,6 @@
 package ClasesObjeto;
 import java.sql.Date;
+import java.time.LocalDate;
 
 
 
@@ -11,7 +12,7 @@ public class Empleado {
     private String apellidos;
     private int edad;
     private String telefono;
-    private Date fechaIngreso;
+    private LocalDate fechaIngreso;
     private String puesto;
 
     public int getCodigo() {
@@ -62,11 +63,11 @@ public class Empleado {
         this.telefono = telefono;
     }
 
-    public Date getFechaIngreso() {
+    public LocalDate getFechaIngreso() {
         return fechaIngreso;
     }
 
-    public void setFechaIngreso(Date fechaIngreso) {
+    public void setFechaIngreso(LocalDate fechaIngreso) {
         this.fechaIngreso = fechaIngreso;
     }
 
