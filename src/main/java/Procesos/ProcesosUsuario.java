@@ -29,7 +29,7 @@ public class ProcesosUsuario {
         }
         
         if (respuesta.equalsIgnoreCase("")) {
-            return "Usuario o contraseña invalidos";
+            return "Usuario o contraseña invalidos.";
         }
         return respuesta;
     }
