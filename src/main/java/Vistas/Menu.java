@@ -412,7 +412,6 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JLabel btnVentasTxt;
     private javax.swing.JLabel btnVentasTxt1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel userName;
     // End of variables declaration//GEN-END:variables
 }
