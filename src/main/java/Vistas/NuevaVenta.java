@@ -64,7 +64,7 @@ public class NuevaVenta extends javax.swing.JFrame {
         userName1.setForeground(new java.awt.Color(99, 53, 17));
         userName1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
-        btnMesasPanel1.setBackground(new java.awt.Color(163, 166, 161));
+        btnMesasPanel1.setBackground(new java.awt.Color(210, 213, 207));
 
         txtMesasPanel1.setBackground(new java.awt.Color(99, 53, 17));
         txtMesasPanel1.setForeground(new java.awt.Color(99, 53, 17));
@@ -96,7 +96,7 @@ public class NuevaVenta extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        btnVentasPanel.setBackground(new java.awt.Color(210, 213, 207));
+        btnVentasPanel.setBackground(new java.awt.Color(163, 166, 161));
 
         txtVentasPanel.setForeground(new java.awt.Color(99, 53, 17));
         txtVentasPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -347,7 +347,7 @@ public class NuevaVenta extends javax.swing.JFrame {
     }//GEN-LAST:event_txtMesasPanel1MouseEntered
 
     private void txtMesasPanel1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel1MouseExited
-        btnMesasPanel1.setBackground(new Color(163, 166, 161));
+        btnMesasPanel1.setBackground(new Color(210, 213, 207));
     }//GEN-LAST:event_txtMesasPanel1MouseExited
 
     private void txtVentasPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtVentasPanelMouseEntered
@@ -355,7 +355,7 @@ public class NuevaVenta extends javax.swing.JFrame {
     }//GEN-LAST:event_txtVentasPanelMouseEntered
 
     private void txtVentasPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtVentasPanelMouseExited
-        btnVentasPanel.setBackground(new Color(210, 213, 207));
+        btnVentasPanel.setBackground(new Color(163, 166, 161));
     }//GEN-LAST:event_txtVentasPanelMouseExited
 
     private void txtUsuariosPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanelMouseEntered
