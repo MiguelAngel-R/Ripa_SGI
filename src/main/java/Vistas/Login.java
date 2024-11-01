@@ -292,8 +292,18 @@ public class Login extends javax.swing.JFrame {
         usuario.setUsuario(userTxt.getText());
         //se convierte el array a una cadena String y se guarda en el objeto usuario 
         usuario.setContraseña(new String(pass));
-        //capturamos el resultado de verificacion 
-        resultLabel.setText(procesosoUsuarios.verificarUsuario(usuario));
+        //capturamos el resultado de verificacion         
+        if (procesosoUsuarios.verificarUsuario(usuario).equalsIgnoreCase("Usuario o contraseña invalidos.")) {
+            resultLabel.setText("Usuario o contraseña invalidos.");
+        }
+        else{
+            Menu menu = new Menu();  
+            menu.setUsuario(usuario);
+            menu.setUserNameText();
+            menu.setVisible(true);
+            this.setVisible(false);
+        }       
+        
                 
         
     }//GEN-LAST:event_loginBtnTxtMouseClicked

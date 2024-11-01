@@ -4,6 +4,7 @@
  */
 package Vistas;
 
+import ClasesObjeto.Usuario;
 import java.awt.Color;
 
 /**
@@ -11,13 +12,15 @@ import java.awt.Color;
  * @author Ander
  */
 public class Menu extends javax.swing.JFrame {
+    
+    private static Usuario usuario;
 
     /**
      * Creates new form Menu
      */
-    public Menu() {
+    public Menu() {        
         initComponents();
-        this.setLocationRelativeTo(null);
+        this.setLocationRelativeTo(null);        
     }
 
     /**
@@ -65,6 +68,9 @@ public class Menu extends javax.swing.JFrame {
         btnMesasTxt.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         btnMesasTxt.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Sin título-1.png"))); // NOI18N
         btnMesasTxt.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnMesasTxtMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnMesasTxtMouseEntered(evt);
             }
@@ -262,7 +268,7 @@ public class Menu extends javax.swing.JFrame {
 
         userName.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
         userName.setForeground(new java.awt.Color(99, 53, 17));
-        userName.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        userName.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
         javax.swing.GroupLayout PanelSuperiorLayout = new javax.swing.GroupLayout(PanelSuperior);
         PanelSuperior.setLayout(PanelSuperiorLayout);
@@ -271,8 +277,8 @@ public class Menu extends javax.swing.JFrame {
             .addGroup(PanelSuperiorLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(Logo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 579, Short.MAX_VALUE)
-                .addComponent(userName, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 618, Short.MAX_VALUE)
+                .addComponent(userName, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(UserIcon)
                 .addContainerGap())
@@ -360,6 +366,14 @@ public class Menu extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnInventarioTxt1MouseExited
 
+    private void btnMesasTxtMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnMesasTxtMouseClicked
+        Mesas mesas = new Mesas();
+        mesas.setUsuario(usuario);
+        mesas.setUserNameText();
+        mesas.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_btnMesasTxtMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -414,4 +428,16 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel userName;
     // End of variables declaration//GEN-END:variables
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+    
+    public void setUserNameText() {
+        this.userName.setText(this.usuario.getUsuario());
+    }
 }

@@ -13,7 +13,7 @@ public class MesaDAO {
     
     
     //permite listar las mesas
-    public void listarEstados(){
+    public List<Mesa> listarEstados(){
         //declaracion de las variables locales
         Connection conn = null;
         PreparedStatement stmt = null;
@@ -43,6 +43,7 @@ public class MesaDAO {
                 ex.printStackTrace(System.out);
             }
         }
+        return mesas;
     }
     
     //permite actualizar el estado de una mesa
