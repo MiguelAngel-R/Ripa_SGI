@@ -114,6 +114,9 @@ public class Menu extends javax.swing.JFrame {
         btnVentasTxt.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         btnVentasTxt.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cash-report.png"))); // NOI18N
         btnVentasTxt.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnVentasTxtMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnVentasTxtMouseEntered(evt);
             }
@@ -373,6 +376,10 @@ public class Menu extends javax.swing.JFrame {
         mesas.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_btnMesasTxtMouseClicked
+
+    private void btnVentasTxtMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnVentasTxtMouseClicked
+
+    }//GEN-LAST:event_btnVentasTxtMouseClicked
 
     /**
      * @param args the command line arguments

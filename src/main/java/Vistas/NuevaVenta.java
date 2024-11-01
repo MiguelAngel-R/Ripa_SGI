@@ -50,7 +50,6 @@ public class NuevaVenta extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1015, 611));
         setMinimumSize(new java.awt.Dimension(1015, 611));
-        setPreferredSize(new java.awt.Dimension(1000, 611));
         setSize(new java.awt.Dimension(1000, 611));
 
         bgMesas1.setBackground(new java.awt.Color(240, 229, 218));
@@ -344,11 +343,11 @@ public class NuevaVenta extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtMesasPanel1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel1MouseEntered
-        btnMesasPanel.setBackground(new Color(193, 196, 190));
+        btnMesasPanel1.setBackground(new Color(193, 196, 190));
     }//GEN-LAST:event_txtMesasPanel1MouseEntered
 
     private void txtMesasPanel1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel1MouseExited
-        btnMesasPanel.setBackground(new Color(163, 166, 161));
+        btnMesasPanel1.setBackground(new Color(163, 166, 161));
     }//GEN-LAST:event_txtMesasPanel1MouseExited
 
     private void txtVentasPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtVentasPanelMouseEntered
@@ -432,33 +431,24 @@ public class NuevaVenta extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel Logo;
     private javax.swing.JLabel Logo1;
-    private javax.swing.JLabel UserIcon;
     private javax.swing.JLabel UserIcon1;
-    private javax.swing.JPanel bgMesas;
     private javax.swing.JPanel bgMesas1;
     private java.awt.ScrollPane bloqueMesas;
     private javax.swing.JPanel btnAbrir;
     private javax.swing.JPanel btnInventarioPanel;
-    private javax.swing.JPanel btnMesasPanel;
     private javax.swing.JPanel btnMesasPanel1;
     private javax.swing.JPanel btnPagar;
-    private javax.swing.JPanel btnPagar1;
     private javax.swing.JPanel btnUsuariosPanel;
     private javax.swing.JPanel btnVentasPanel;
-    private javax.swing.JPanel panelPrincipal;
     private javax.swing.JPanel panelPrincipal1;
     private java.awt.ScrollPane scrollPane1;
     private javax.swing.JLabel txtAbrir;
     private javax.swing.JLabel txtInventarioPanel;
-    private javax.swing.JLabel txtMesasPanel;
     private javax.swing.JLabel txtMesasPanel1;
     private javax.swing.JLabel txtPagar;
-    private javax.swing.JLabel txtPagar1;
     private javax.swing.JLabel txtUsuariosPanel;
     private javax.swing.JLabel txtVentasPanel;
-    private javax.swing.JLabel userName;
     private javax.swing.JLabel userName1;
     // End of variables declaration//GEN-END:variables
 }
