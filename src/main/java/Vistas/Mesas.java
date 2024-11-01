@@ -21,8 +21,8 @@ public class Mesas extends javax.swing.JFrame {
     public Mesas() {
         initComponents();
         this.setLocationRelativeTo(null);
+        this.verificarVentaMesa();
         this.llenarVentaEnMesa();
-        this.cargarMesas();
     }
     
     public Usuario getUsuario() {
@@ -50,7 +50,7 @@ public class Mesas extends javax.swing.JFrame {
       
         int nmesa = 0;
         for (int i = 0; i < 6; i++) {
-            for (int j = 0; j < 6; j++) {
+            for (int j = 0; j < 8; j++) {
                 nmesa += 1;
                 JPanel panelMesa = new JPanel();
                 
@@ -101,6 +101,13 @@ public class Mesas extends javax.swing.JFrame {
             ventaMesa.setMesa(mesa);
             ventaEnMesa.add(ventaMesa);            
         }
+    }
+    
+    private void verificarVentaMesa(){
+        
+        if (ventaEnMesa == null) {
+            this.cargarMesas();
+        }       
     }
    
 
