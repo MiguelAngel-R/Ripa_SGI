@@ -4,6 +4,8 @@ import ClasesObjeto.Producto;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class ProductoDAO {
     
@@ -136,4 +138,40 @@ public class ProductoDAO {
             }
         }        
     }
+    
+    
+    public List<Producto> productosPorCategoria(int idCategoria){
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        Producto producto;        
+        List<Producto> productos = new ArrayList<>();
+        
+        try {
+            conn = Conexion.getConetion();
+            stmt = conn.prepareStatement("");
+            rs = stmt.executeQuery();
+            
+            while (rs.next()) {                
+                producto = new Producto();
+                producto.setIdProducto(rs.getInt("id_producto"));
+                producto.setNombreProducto(rs.getString("nombre_producto"));
+                producto.setPrecioProducto(rs.getShort("precio_producto"));
+                producto.setStrockProducto(rs.getInt("stock_producto"));
+                productos.add(producto);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace(System.out);
+        }finally{
+            //se cierra la conexion con la DB
+            try {
+                Conexion.close(stmt);
+                Conexion.close(conn);
+            } catch (SQLException ex) {
+                ex.printStackTrace(System.out);
+            }
+        }      
+        return productos;   
+    }    
+    
 }

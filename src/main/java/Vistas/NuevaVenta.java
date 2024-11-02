@@ -3,21 +3,177 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vistas;
+import ClasesObjeto.*;
+import datos.ProductoCategoriaDAO;
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 /**
  *
  * @author Ander
  */
 public class NuevaVenta extends javax.swing.JFrame {
 
+    static List<VentaMesa> ventaEnMesa;
+    private int idMesa;
+    private List<JPanel> paneles = new ArrayList<>();
+    JPanel cargaProduc = new JPanel();
+    private Venta venta;
+    private static JLabel selectCategoria;
+    static List<ProductoCategoria> ProductoCategoria; 
+    
     /**
      * Creates new form NuevaVenta
      */
     public NuevaVenta() {
         initComponents();
         this.setLocationRelativeTo(null); 
+//        VerificarVentaMesa();
+        desplegarCategorias();
     }
 
+    public static List<VentaMesa> getVentaEnMesa() {
+        return ventaEnMesa;
+    }
+
+    public static void setVentaEnMesa(List<VentaMesa> ventaEnMesa) {
+        NuevaVenta.ventaEnMesa = ventaEnMesa;
+    }
+
+    public int getIdMesa() {
+        return idMesa;
+    }
+
+    public void setIdMesa(int idMesa) {
+        this.idMesa = idMesa;
+    }
+    
+    public void obtenerCategoria(){
+        ProductoCategoriaDAO prDao = new ProductoCategoriaDAO();
+    }
+    
+    
+    public void VerificarVentaMesa(){
+        
+        for (VentaMesa ventaMesa : ventaEnMesa) {
+            if (this.idMesa == ventaMesa.getMesa().getIdMesa()) {
+                if (ventaMesa.getVenta() != null) {
+                    cargarProductosPanel(ventaMesa.getVenta().getProductos());
+                }
+            }
+        }
+    }
+    
+    public void cargarProductosPanel(List<Producto> productos){
+//        
+        
+
+        JPanel cargaProducto = new JPanel();
+        cargaProducto.setBackground(new Color(240,229,218));
+        cargaProducto.setLayout(new BoxLayout(cargaProducto, BoxLayout.Y_AXIS));
+
+        for (int i = 0; i < 1; i++) {
+            JPanel panelProducto = new JPanel();
+            panelProducto.setPreferredSize(new Dimension(290, 60));
+            panelProducto.setMaximumSize(new Dimension(290, 60));
+            panelProducto.setBackground(new Color(210,213,207));
+            panelProducto.add(LProducto());
+
+            cargaProducto.add(panelProducto);
+            cargaProducto.add(Box.createVerticalStrut(10));
+        }
+
+        bloqueMesas.add(cargaProducto);      
+    }
+    
+    public  JLabel LProducto(){        
+        
+        JLabel labelProducto = new JLabel();
+        labelProducto.setPreferredSize(new Dimension(294,60));
+        labelProducto.setHorizontalAlignment(SwingConstants.CENTER);
+        labelProducto.setVerticalAlignment(SwingConstants.TOP);
+        labelProducto.setText("prducto ");
+            
+        
+        return labelProducto;
+    }
+    
+    public  JLabel LCategoria(String categoria){        
+        
+        JLabel labelProducto = new JLabel();
+        labelProducto.setPreferredSize(new Dimension(294,60));
+        labelProducto.setHorizontalAlignment(SwingConstants.CENTER);
+        labelProducto.setVerticalAlignment(SwingConstants.TOP);
+        labelProducto.setText("prducto ");
+        
+        MouseAdapter mouseAdapter = new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                selectCategoria = (JLabel) e.getSource();    
+                desplegarProductosCategoria();
+            }
+        };
+            
+        
+        return labelProducto;
+    }
+    
+    public void desplegarCategorias(){
+        
+        JPanel cargaProducto = new JPanel();
+        cargaProducto.setBackground(new Color(240,229,218));
+        cargaProducto.setLayout(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints(); 
+         
+        gbc.gridy = GridBagConstraints.RELATIVE; 
+        gbc.anchor = GridBagConstraints.NORTHWEST; 
+        gbc.fill = GridBagConstraints.HORIZONTAL; 
+        gbc.weightx = 1.0;
+        gbc.insets = new Insets(5, 5, 5, 5);
+        
+        for (int i = 0; i < 1; i++) {
+            for (int j = 0; j < 5; j++) {
+                JPanel panelProducto = new JPanel();
+                panelProducto.setPreferredSize(new Dimension(100, 100));
+                panelProducto.setMaximumSize(new Dimension(100, 100));
+                panelProducto.setBackground(new Color(210,213,207));
+                gbc.gridx = j;
+                gbc.gridy = i;
+                panelProducto.add(LCategoria(" "));
+
+                cargaProducto.add(panelProducto, gbc);                
+            }
+        }
+        
+        gbc.weighty = 1.0;
+        cargaProducto.add(Box.createVerticalGlue(), gbc);
+
+        bloqueCategorias.add(cargaProducto);
+    }
+    
+    public void desplegarProductosCategoria(){
+        bloqueCategorias.removeAll();
+    }
+    
+    public void guardarProductosVenta(){
+        
+        
+        
+    }
+    
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -45,7 +201,7 @@ public class NuevaVenta extends javax.swing.JFrame {
         btnAbrir = new javax.swing.JPanel();
         txtAbrir = new javax.swing.JLabel();
         bloqueMesas = new java.awt.ScrollPane();
-        scrollPane1 = new java.awt.ScrollPane();
+        bloqueCategorias = new java.awt.ScrollPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1015, 611));
@@ -262,7 +418,7 @@ public class NuevaVenta extends javax.swing.JFrame {
         txtAbrir.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
         txtAbrir.setForeground(new java.awt.Color(99, 53, 17));
         txtAbrir.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        txtAbrir.setText("Abrir");
+        txtAbrir.setText("Guardar");
         txtAbrir.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtAbrirMouseClicked(evt);
@@ -301,15 +457,15 @@ public class NuevaVenta extends javax.swing.JFrame {
                 .addGroup(bgMesas1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(bgMesas1Layout.createSequentialGroup()
                         .addGap(20, 20, 20)
-                        .addComponent(bloqueMesas, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(bgMesas1Layout.createSequentialGroup()
-                        .addGap(38, 38, 38)
                         .addComponent(btnAbrir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnPagar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)))
-                .addComponent(scrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 662, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(37, 37, 37))
+                    .addGroup(bgMesas1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(bloqueMesas, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)))
+                .addComponent(bloqueCategorias, javax.swing.GroupLayout.PREFERRED_SIZE, 662, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         bgMesas1Layout.setVerticalGroup(
@@ -317,15 +473,15 @@ public class NuevaVenta extends javax.swing.JFrame {
             .addGroup(bgMesas1Layout.createSequentialGroup()
                 .addComponent(panelPrincipal1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(bgMesas1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(bgMesas1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(bgMesas1Layout.createSequentialGroup()
-                        .addComponent(bloqueMesas, javax.swing.GroupLayout.DEFAULT_SIZE, 470, Short.MAX_VALUE)
+                        .addComponent(bloqueMesas, javax.swing.GroupLayout.PREFERRED_SIZE, 471, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(bgMesas1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnAbrir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnPagar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addComponent(scrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(21, 21, 21))
+                    .addComponent(bloqueCategorias, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -384,7 +540,27 @@ public class NuevaVenta extends javax.swing.JFrame {
 
     private void txtAbrirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAbrirMouseClicked
         
-
+//        cargaProduc.setBackground(new Color(240,229,218));
+//        cargaProduc.setLayout(new BoxLayout(cargaProduc, BoxLayout.Y_AXIS));
+//        
+//        
+//        JPanel panelProducto = new JPanel();
+//        panelProducto.setPreferredSize(new Dimension(290, 60));
+//        panelProducto.setMaximumSize(new Dimension(290, 60));
+//        panelProducto.setBackground(new Color(210,213,207));
+//        panelProducto.add(LProducto());
+//        
+//            
+//        cargaProduc.add(panelProducto);
+//        cargaProduc.add(Box.createVerticalStrut(10));
+//        bloqueMesas.add(cargaProduc);  
+        
+        for (VentaMesa ventaMesa : ventaEnMesa) {
+            if (ventaMesa.getMesa().getIdMesa() == this.idMesa) {
+                ventaMesa.setVenta(venta);
+            }
+        }        
+        
     }//GEN-LAST:event_txtAbrirMouseClicked
 
     private void txtAbrirMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAbrirMouseEntered
@@ -434,6 +610,7 @@ public class NuevaVenta extends javax.swing.JFrame {
     private javax.swing.JLabel Logo1;
     private javax.swing.JLabel UserIcon1;
     private javax.swing.JPanel bgMesas1;
+    private java.awt.ScrollPane bloqueCategorias;
     private java.awt.ScrollPane bloqueMesas;
     private javax.swing.JPanel btnAbrir;
     private javax.swing.JPanel btnInventarioPanel;
@@ -442,7 +619,6 @@ public class NuevaVenta extends javax.swing.JFrame {
     private javax.swing.JPanel btnUsuariosPanel;
     private javax.swing.JPanel btnVentasPanel;
     private javax.swing.JPanel panelPrincipal1;
-    private java.awt.ScrollPane scrollPane1;
     private javax.swing.JLabel txtAbrir;
     private javax.swing.JLabel txtInventarioPanel;
     private javax.swing.JLabel txtMesasPanel1;

@@ -48,7 +48,7 @@
                   <EmptySpace min="47" pref="47" max="-2" attributes="0"/>
                   <Component id="btnNuevaVenta" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="btnNuevaVenta1" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnNuevaMesa" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="32767" attributes="0"/>
                   <Component id="btnAbrir" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -69,7 +69,7 @@
                       <Component id="btnAbrir" min="-2" max="-2" attributes="0"/>
                       <Component id="btnPagar" min="-2" max="-2" attributes="0"/>
                       <Component id="btnNuevaVenta" min="-2" max="-2" attributes="0"/>
-                      <Component id="btnNuevaVenta1" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnNuevaMesa" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
               </Group>
@@ -470,7 +470,7 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.ScrollPaneSupportLayout"/>
         </Container>
-        <Container class="javax.swing.JPanel" name="btnNuevaVenta1">
+        <Container class="javax.swing.JPanel" name="btnNuevaMesa">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ca" green="9f" red="79" type="rgb"/>
@@ -510,6 +510,7 @@
                 <Property name="text" type="java.lang.String" value="Nueva Mesa"/>
               </Properties>
               <Events>
+                <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtNuevaVenta1MouseClicked"/>
                 <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtNuevaVenta1MouseEntered"/>
                 <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtNuevaVenta1MouseExited"/>
               </Events>

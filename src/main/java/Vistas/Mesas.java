@@ -4,6 +4,7 @@ import ClasesObjeto.*;
 import datos.MesaDAO;
 import java.awt.*;
 import java.awt.event.*;
+import java.util.ArrayList;
 import javax.swing.*;
 import java.util.List;
 /**
@@ -21,8 +22,7 @@ public class Mesas extends javax.swing.JFrame {
     public Mesas() {
         initComponents();
         this.setLocationRelativeTo(null);
-        this.verificarVentaMesa();
-        this.llenarVentaEnMesa();
+        this.verificarVentaMesa();        
     }
     
     public Usuario getUsuario() {
@@ -37,9 +37,7 @@ public class Mesas extends javax.swing.JFrame {
         this.userName.setText(this.usuario.getUsuario());
     }
     
-    public void cargarMesas(){
-        
-        
+    public void cargarMesas(){           
         
         JPanel cargaMesas = new JPanel();
         cargaMesas.setBackground(new Color(240,229,218));
@@ -48,20 +46,27 @@ public class Mesas extends javax.swing.JFrame {
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);
       
-        int nmesa = 0;
+        int nmesa = 1;
         for (int i = 0; i < 6; i++) {
-            for (int j = 0; j < 8; j++) {
-                nmesa += 1;
-                JPanel panelMesa = new JPanel();
-                
-                panelMesa.setPreferredSize(new Dimension(114,96));                
-                panelMesa.setBackground(new Color(210,213,207));
-                
-                panelMesa.add(LMesa(nmesa));                
-                
-                gbc.gridx = j; 
-                gbc.gridy = i;
-                cargaMesas.add(panelMesa,gbc);                   
+            for (int j = 0; j < 6; j++) {
+                if (nmesa <= ventaEnMesa.size()) {
+                    JPanel panelMesa = new JPanel();
+                    panelMesa.setPreferredSize(new Dimension(114,96));   
+                        
+                    if (ventaEnMesa.get(nmesa - 1).getVenta() == null) {
+                        panelMesa.setBackground(new Color(210,213,207));                        
+                    }
+                    else{
+                        panelMesa.setBackground(new Color(88,204,16));
+                    }
+                    
+                    panelMesa.add(LMesa(nmesa));                
+
+                    gbc.gridx = j; 
+                    gbc.gridy = i;
+                    cargaMesas.add(panelMesa,gbc);                             
+                    nmesa += 1;                               
+                }
             }
         }
            
@@ -93,21 +98,27 @@ public class Mesas extends javax.swing.JFrame {
     }
     
     public final void llenarVentaEnMesa(){
-        MesaDAO mesaDao = new MesaDAO();      
+        MesaDAO mesaDao = new MesaDAO();  
+//        Venta venta = new Venta();
         VentaMesa ventaMesa;
-        
+        this.ventaEnMesa = new ArrayList<>();
         for (Mesa mesa : mesaDao.listarEstados()) {
             ventaMesa = new VentaMesa();
             ventaMesa.setMesa(mesa);
-            ventaEnMesa.add(ventaMesa);            
+            this.ventaEnMesa.add(ventaMesa);            
         }
+//        ventaEnMesa.get(3).setVenta(venta);
+        cargarMesas();
     }
     
     private void verificarVentaMesa(){
         
-        if (ventaEnMesa == null) {
-            this.cargarMesas();
-        }       
+        if (this.ventaEnMesa == null) {
+            llenarVentaEnMesa();
+        }    
+        else{
+            cargarMesas();
+        }
     }
    
 
@@ -140,7 +151,7 @@ public class Mesas extends javax.swing.JFrame {
         btnAbrir = new javax.swing.JPanel();
         txtAbrir = new javax.swing.JLabel();
         bloqueMesas = new java.awt.ScrollPane();
-        btnNuevaVenta1 = new javax.swing.JPanel();
+        btnNuevaMesa = new javax.swing.JPanel();
         txtNuevaVenta1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -417,13 +428,16 @@ public class Mesas extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        btnNuevaVenta1.setBackground(new java.awt.Color(121, 159, 202));
+        btnNuevaMesa.setBackground(new java.awt.Color(121, 159, 202));
 
         txtNuevaVenta1.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
         txtNuevaVenta1.setForeground(new java.awt.Color(99, 53, 17));
         txtNuevaVenta1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtNuevaVenta1.setText("Nueva Mesa");
         txtNuevaVenta1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtNuevaVenta1MouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtNuevaVenta1MouseEntered(evt);
             }
@@ -432,18 +446,18 @@ public class Mesas extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout btnNuevaVenta1Layout = new javax.swing.GroupLayout(btnNuevaVenta1);
-        btnNuevaVenta1.setLayout(btnNuevaVenta1Layout);
-        btnNuevaVenta1Layout.setHorizontalGroup(
-            btnNuevaVenta1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(btnNuevaVenta1Layout.createSequentialGroup()
+        javax.swing.GroupLayout btnNuevaMesaLayout = new javax.swing.GroupLayout(btnNuevaMesa);
+        btnNuevaMesa.setLayout(btnNuevaMesaLayout);
+        btnNuevaMesaLayout.setHorizontalGroup(
+            btnNuevaMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnNuevaMesaLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(txtNuevaVenta1, javax.swing.GroupLayout.DEFAULT_SIZE, 101, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        btnNuevaVenta1Layout.setVerticalGroup(
-            btnNuevaVenta1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(btnNuevaVenta1Layout.createSequentialGroup()
+        btnNuevaMesaLayout.setVerticalGroup(
+            btnNuevaMesaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnNuevaMesaLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(txtNuevaVenta1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
@@ -458,7 +472,7 @@ public class Mesas extends javax.swing.JFrame {
                 .addGap(47, 47, 47)
                 .addComponent(btnNuevaVenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(btnNuevaVenta1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnNuevaMesa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnAbrir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -477,7 +491,7 @@ public class Mesas extends javax.swing.JFrame {
                     .addComponent(btnAbrir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnPagar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnNuevaVenta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnNuevaVenta1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnNuevaMesa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(40, 40, 40))
         );
 
@@ -552,8 +566,10 @@ public class Mesas extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPagarMouseExited
 
     private void txtAbrirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAbrirMouseClicked
-        System.out.println("mesa #" + selecmesa.getClientProperty("mesa"));  
-        
+//        System.out.println("mesa #" + selecmesa.getClientProperty("mesa"));  
+        NuevaVenta nuevaVenta = new NuevaVenta();
+        nuevaVenta.setVisible(true);
+        this.setVisible(false);
         
     }//GEN-LAST:event_txtAbrirMouseClicked
 
@@ -564,6 +580,13 @@ public class Mesas extends javax.swing.JFrame {
     private void txtNuevaVenta1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtNuevaVenta1MouseExited
         // TODO add your handling code here:
     }//GEN-LAST:event_txtNuevaVenta1MouseExited
+
+    private void txtNuevaVenta1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtNuevaVenta1MouseClicked
+        Mesa mesa = new Mesa();
+        MesaDAO mesaDao = new MesaDAO();
+        mesa.setEstado(true);
+        mesaDao.isertarMesa(mesa);        
+    }//GEN-LAST:event_txtNuevaVenta1MouseClicked
 
     /**
      * @param args the command line arguments
@@ -610,8 +633,8 @@ public class Mesas extends javax.swing.JFrame {
     private javax.swing.JPanel btnAbrir;
     private javax.swing.JPanel btnInventarioPanel;
     private javax.swing.JPanel btnMesasPanel;
+    private javax.swing.JPanel btnNuevaMesa;
     private javax.swing.JPanel btnNuevaVenta;
-    private javax.swing.JPanel btnNuevaVenta1;
     private javax.swing.JPanel btnPagar;
     private javax.swing.JPanel btnUsuariosPanel;
     private javax.swing.JPanel btnVentasPanel;

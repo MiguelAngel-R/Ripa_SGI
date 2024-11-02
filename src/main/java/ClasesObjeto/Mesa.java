@@ -4,7 +4,7 @@ package ClasesObjeto;
 public class Mesa {
     
     private int idMesa;
-    private String estado;
+    private boolean estado;
 
     public int getIdMesa() {
         return idMesa;
@@ -14,11 +14,11 @@ public class Mesa {
         this.idMesa = idMesa;
     }
 
-    public String getEstado() {
+    public boolean getEstado() {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    public void setEstado(boolean estado) {
         this.estado = estado;
     }
 }
