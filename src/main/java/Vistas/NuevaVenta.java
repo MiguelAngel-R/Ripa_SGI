@@ -42,55 +42,73 @@ public class NuevaVenta extends javax.swing.JFrame {
 //        VerificarVentaMesa();
         desplegarCategorias();
     }
-
+    
+    //devuelve una lista las mesas y sus ventas relacionadas
     public static List<VentaMesa> getVentaEnMesa() {
         return ventaEnMesa;
     }
-
+    
+    //obtiene una lista con las mesas y sus ventas asociadas
     public static void setVentaEnMesa(List<VentaMesa> ventaEnMesa) {
         NuevaVenta.ventaEnMesa = ventaEnMesa;
     }
 
+    //devuelve el id de una mesa
     public int getIdMesa() {
         return idMesa;
     }
-
+    
+    //obtiene el id de una mesa, para relacionar una venta
     public void setIdMesa(int idMesa) {
         this.idMesa = idMesa;
     }
     
+    //
     public void obtenerCategoria(){
         ProductoCategoriaDAO prDao = new ProductoCategoriaDAO();
     }
     
-    
+    //metodo que permite identificar si hay una venta ya cargada a una mesa
     public void VerificarVentaMesa(){
-        
+        //se crea un for para recorrer la lista de mesas con sus ventas
         for (VentaMesa ventaMesa : ventaEnMesa) {
+            //se crea una condicion que me permite capturar la mesa a la cual se cargara una nueva venta
             if (this.idMesa == ventaMesa.getMesa().getIdMesa()) {
+                //se verifica que no tenga ninguna venta cargada, de ser asi se muestran los productos que ya 
+                //estan previamente cargados
                 if (ventaMesa.getVenta() != null) {
+                    // si la condicion se cumple entonces se muestran los productos ya cargados antes en el panel
                     cargarProductosPanel(ventaMesa.getVenta().getProductos());
                 }
             }
         }
     }
     
+    //metodo que permite cargar productos al panel de productos
     public void cargarProductosPanel(List<Producto> productos){
 //        
         
-
+        //se crea un nuevo panel
         JPanel cargaProducto = new JPanel();
+        // se le asigna un color al panel ya creado
         cargaProducto.setBackground(new Color(240,229,218));
+        //se carga un boxlayout al panel para que este se acomple a todo el espacio permitido
         cargaProducto.setLayout(new BoxLayout(cargaProducto, BoxLayout.Y_AXIS));
-
+        
+        //creamos un for que me permita iterar los porductos que ya estan asociados a una mesa
         for (int i = 0; i < 1; i++) {
+            //se crea un nuevo panel para el producto a cargar en el panel de productos de venta
             JPanel panelProducto = new JPanel();
+            //se dan las dimensiones al panel del producto 
             panelProducto.setPreferredSize(new Dimension(290, 60));
             panelProducto.setMaximumSize(new Dimension(290, 60));
+            //se asigna un color al panel
             panelProducto.setBackground(new Color(210,213,207));
+            //se llama el metodo Lproducto que devuelve un label el cual se adiere al panel producto
             panelProducto.add(LProducto());
-
+            //se adiere el panel producto al panel cargar producto
             cargaProducto.add(panelProducto);
+            //Se
             cargaProducto.add(Box.createVerticalStrut(10));
         }
 

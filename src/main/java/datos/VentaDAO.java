@@ -26,9 +26,11 @@ public class VentaDAO {
         try {
             //inicio de la conexion
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");                     
+            stmt = conn.prepareStatement("call insertar_venta(?, ? , ?)");                    
             
-            //se ejecuta el query
+            stmt.setInt(1, venta.getTotal());
+            stmt.setInt(2, venta.getVendedor().getCodigo());
+            stmt.setDate(3, Date.valueOf(venta.getFecha()));
             stmt.executeUpdate();          
             
         } catch (SQLException ex) {
@@ -56,11 +58,12 @@ public class VentaDAO {
         try {
             //inicio de la conexion con la DB
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("call relacion_producto_venta(?, ?)");
             //se recorre la lista de productos con para enviarlos a la DB
             for (Producto producto : productos) {
                 //se cargan los datos del producto
                 stmt.setInt(1, producto.getIdProducto());
+                stmt.setInt(2, producto.getStrockProducto());
                 //se ejecuta el query con los datos cargados
                 stmt.executeUpdate();
             }
@@ -90,7 +93,7 @@ public class VentaDAO {
         try {
             //inicio de la conexion con la DB
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("select * from ventas");
             rs = stmt.executeQuery();
             
             //se traen los datos de la DB por medio de un ciclo
@@ -140,7 +143,7 @@ public class VentaDAO {
         try {
             //inicio de la conexion con la DB
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("call llamar_vista_producto_venta(?)");
             rs = stmt.executeQuery();
             //se obtienen los datos de la DB con un while
             while (rs.next()) {       
