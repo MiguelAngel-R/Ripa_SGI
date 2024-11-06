@@ -19,7 +19,7 @@ public class CategoriaDAO {
         List<Categoria> categorias = new ArrayList<>();
         try {
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("select * from categorias;");
             rs = stmt.executeQuery();
             while (rs.next()) {                
                 
@@ -54,7 +54,7 @@ public class CategoriaDAO {
         
         try {
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");            
+            stmt = conn.prepareStatement("insert into categoria(nombre) values(?);");            
             stmt.setString(1, categoria.getCategoria());
             stmt.executeUpdate();
         } catch (SQLException ex) {

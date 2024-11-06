@@ -21,7 +21,7 @@ public class ProductoDAO {
         try {
             //se inicializa la conexion con la DB
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("select * from producto;");
             rs = stmt.executeQuery();
             //se iteran los datos de la DB con un ciclo
             while (rs.next()) {                
@@ -62,7 +62,7 @@ public class ProductoDAO {
         try {
             //se inicializa la conexion con la DB
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("call insertar_producto(?, ?, ?);");
             //se cargan los datos a enviar a la DB en el query
             stmt.setString(1, producto.getNombreProducto());
             stmt.setInt(2, producto.getPrecioProducto());
@@ -91,12 +91,13 @@ public class ProductoDAO {
         try {
             //se inicializa la conexion con la DB
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("call actualizar_producto(?, ?, ?, ?);");
             
             //se cargan los datos al query
-            stmt.setString(1, producto.getNombreProducto());
-            stmt.setInt(2, producto.getPrecioProducto());
-            stmt.setInt(3, producto.getStrockProducto());
+            stmt.setInt(1, producto.getIdProducto());
+            stmt.setString(2, producto.getNombreProducto());
+            stmt.setInt(3, producto.getPrecioProducto());
+            stmt.setInt(4, producto.getStrockProducto());
             //se ejecuta el query con los datos previamente cargados
             stmt.executeUpdate();           
         } catch (SQLException ex) {
@@ -121,7 +122,7 @@ public class ProductoDAO {
         try {
             //se inicializa la conexion con la DB
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");    
+            stmt = conn.prepareStatement("call eliminar_producto(?);");    
             //se cargan los datos al query
             stmt.setInt(1, id);           
             //se ejecuta el query con los datos previamente cargados
@@ -149,7 +150,8 @@ public class ProductoDAO {
         
         try {
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("call obtener_productos_categoria(?);");
+            stmt.setInt(1, idCategoria);
             rs = stmt.executeQuery();
             
             while (rs.next()) {                
