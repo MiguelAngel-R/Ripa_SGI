@@ -202,6 +202,8 @@ public class NuevaVenta extends javax.swing.JFrame {
         txtAbrir = new javax.swing.JLabel();
         bloqueMesas = new java.awt.ScrollPane();
         bloqueCategorias = new java.awt.ScrollPane();
+        btnAtras = new javax.swing.JPanel();
+        iconAtras = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(1015, 611));
@@ -448,6 +450,29 @@ public class NuevaVenta extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        btnAtras.setBackground(new java.awt.Color(240, 229, 218));
+
+        iconAtras.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Flecha.png"))); // NOI18N
+        iconAtras.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                iconAtrasMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                iconAtrasMouseExited(evt);
+            }
+        });
+
+        javax.swing.GroupLayout btnAtrasLayout = new javax.swing.GroupLayout(btnAtras);
+        btnAtras.setLayout(btnAtrasLayout);
+        btnAtrasLayout.setHorizontalGroup(
+            btnAtrasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(iconAtras)
+        );
+        btnAtrasLayout.setVerticalGroup(
+            btnAtrasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(iconAtras)
+        );
+
         javax.swing.GroupLayout bgMesas1Layout = new javax.swing.GroupLayout(bgMesas1);
         bgMesas1.setLayout(bgMesas1Layout);
         bgMesas1Layout.setHorizontalGroup(
@@ -465,7 +490,9 @@ public class NuevaVenta extends javax.swing.JFrame {
                         .addContainerGap()
                         .addComponent(bloqueMesas, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)))
-                .addComponent(bloqueCategorias, javax.swing.GroupLayout.PREFERRED_SIZE, 662, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(bgMesas1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(bloqueCategorias, javax.swing.GroupLayout.PREFERRED_SIZE, 662, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAtras, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
         bgMesas1Layout.setVerticalGroup(
@@ -473,14 +500,17 @@ public class NuevaVenta extends javax.swing.JFrame {
             .addGroup(bgMesas1Layout.createSequentialGroup()
                 .addComponent(panelPrincipal1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(bgMesas1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(bgMesas1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(bgMesas1Layout.createSequentialGroup()
                         .addComponent(bloqueMesas, javax.swing.GroupLayout.PREFERRED_SIZE, 471, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(bgMesas1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnAbrir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnPagar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addComponent(bloqueCategorias, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, bgMesas1Layout.createSequentialGroup()
+                        .addComponent(btnAtras, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(bloqueCategorias, javax.swing.GroupLayout.PREFERRED_SIZE, 467, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -571,6 +601,14 @@ public class NuevaVenta extends javax.swing.JFrame {
         btnAbrir.setBackground(new Color(121, 159, 202));
     }//GEN-LAST:event_txtAbrirMouseExited
 
+    private void iconAtrasMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_iconAtrasMouseEntered
+        btnAtras.setBackground(new Color(255,243,232));
+    }//GEN-LAST:event_iconAtrasMouseEntered
+
+    private void iconAtrasMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_iconAtrasMouseExited
+        btnAtras.setBackground(new Color(240,229,218));
+    }//GEN-LAST:event_iconAtrasMouseExited
+
     /**
      * @param args the command line arguments
      */
@@ -613,11 +651,13 @@ public class NuevaVenta extends javax.swing.JFrame {
     private java.awt.ScrollPane bloqueCategorias;
     private java.awt.ScrollPane bloqueMesas;
     private javax.swing.JPanel btnAbrir;
+    private javax.swing.JPanel btnAtras;
     private javax.swing.JPanel btnInventarioPanel;
     private javax.swing.JPanel btnMesasPanel1;
     private javax.swing.JPanel btnPagar;
     private javax.swing.JPanel btnUsuariosPanel;
     private javax.swing.JPanel btnVentasPanel;
+    private javax.swing.JLabel iconAtras;
     private javax.swing.JPanel panelPrincipal1;
     private javax.swing.JLabel txtAbrir;
     private javax.swing.JLabel txtInventarioPanel;
