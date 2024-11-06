@@ -98,7 +98,7 @@ public class EmpleadoDAO {
         try {
             //incio de la conexion
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("");
+            stmt = conn.prepareStatement("call actualizar_empleado(?, ?, ?, ?, ?, ?, ?);");
             
             //se cargan los datos a enviar
             stmt.setInt(1, empleado.getCodigo());
@@ -107,6 +107,7 @@ public class EmpleadoDAO {
             stmt.setString(4, empleado.getApellidos());
             stmt.setInt(5, empleado.getEdad());
             stmt.setDate(6, Date.valueOf(empleado.getFechaIngreso()));
+            stmt.setString(7, empleado.getPuesto());
             
             //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
