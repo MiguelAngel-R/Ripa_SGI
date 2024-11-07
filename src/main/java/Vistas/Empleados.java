@@ -4,7 +4,11 @@
  */
 package Vistas;
 
+import ClasesObjeto.Empleado;
+import datos.EmpleadoDAO;
 import java.awt.Color;
+import java.time.LocalDate;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -59,8 +63,8 @@ public class Empleados extends javax.swing.JFrame {
         txtApellido = new javax.swing.JLabel();
         jTextEdad = new javax.swing.JTextField();
         txtEdad = new javax.swing.JLabel();
-        jTextFechaIngreso = new javax.swing.JTextField();
-        txtFechaIngreso1 = new javax.swing.JLabel();
+        jTextTelefono = new javax.swing.JTextField();
+        txtTelefono = new javax.swing.JLabel();
         jTextPuesto = new javax.swing.JTextField();
         txtPuesto = new javax.swing.JLabel();
         btnAgregar = new javax.swing.JPanel();
@@ -284,6 +288,9 @@ public class Empleados extends javax.swing.JFrame {
         txtEditar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEditar.setText("Editar");
         txtEditar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtEditarMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtEditarMouseEntered(evt);
             }
@@ -397,11 +404,11 @@ public class Empleados extends javax.swing.JFrame {
         txtEdad.setForeground(new java.awt.Color(99, 53, 17));
         txtEdad.setText("Edad");
 
-        jTextFechaIngreso.setBackground(new java.awt.Color(240, 229, 218));
+        jTextTelefono.setBackground(new java.awt.Color(240, 229, 218));
 
-        txtFechaIngreso1.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
-        txtFechaIngreso1.setForeground(new java.awt.Color(99, 53, 17));
-        txtFechaIngreso1.setText("Fecha de Ingreso");
+        txtTelefono.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        txtTelefono.setForeground(new java.awt.Color(99, 53, 17));
+        txtTelefono.setText("Telefono");
 
         jTextPuesto.setBackground(new java.awt.Color(240, 229, 218));
 
@@ -416,6 +423,9 @@ public class Empleados extends javax.swing.JFrame {
         txtAgregar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtAgregar.setText("Agregar");
         txtAgregar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtAgregarMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtAgregarMouseEntered(evt);
             }
@@ -449,7 +459,7 @@ public class Empleados extends javax.swing.JFrame {
                 .addContainerGap(78, Short.MAX_VALUE)
                 .addGroup(panelDatos1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtPuesto)
-                    .addComponent(txtFechaIngreso1)
+                    .addComponent(txtTelefono)
                     .addComponent(txtNombre)
                     .addComponent(txtEdad)
                     .addComponent(jTextEdad, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -462,7 +472,7 @@ public class Empleados extends javax.swing.JFrame {
                         .addComponent(jTextNombre)
                         .addComponent(jTextApellido, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jTextPuesto, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextFechaIngreso, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12))
@@ -495,9 +505,9 @@ public class Empleados extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jTextEdad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6)
-                .addComponent(txtFechaIngreso1, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextFechaIngreso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jTextTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtPuesto, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -620,6 +630,40 @@ public class Empleados extends javax.swing.JFrame {
         btnEliminarUsuario2.setBackground(new Color(121, 159, 202));
     }//GEN-LAST:event_txtEliminarUsuario2MouseExited
 
+    private void txtAgregarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAgregarMouseClicked
+        EmpleadoDAO empleadoDao = new EmpleadoDAO();
+        Empleado empleado = new Empleado();
+
+        empleado.setCodigo(Integer.parseInt(jTextCodEmpleado.getText()));
+        empleado.setCedula(Integer.parseInt(jTextCedula.getText()));
+        empleado.setNombre(jTextNombre.getText());
+        empleado.setApellidos(jTextApellido.getText());
+        empleado.setEdad(Integer.parseInt(jTextEdad.getText()));
+        empleado.setFechaIngreso(LocalDate.now());
+        empleado.setTelefono(jTextTelefono.getText());
+        empleado.setPuesto(jTextPuesto.getText());
+
+        empleadoDao.insertarEmpleado(empleado);
+
+        JOptionPane.showMessageDialog(null, "Empleado ingresado exitosamente");
+    }//GEN-LAST:event_txtAgregarMouseClicked
+
+    private void txtEditarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEditarMouseClicked
+        EmpleadoDAO empleadoDao = new EmpleadoDAO();
+        Empleado empleado = new Empleado();
+
+        empleado.setCodigo(Integer.parseInt(jTextCodEmpleado.getText()));
+        empleado.setCedula(Integer.parseInt(jTextCedula.getText()));
+        empleado.setNombre(jTextNombre.getText());
+        empleado.setApellidos(jTextApellido.getText());
+        empleado.setEdad(Integer.parseInt(jTextEdad.getText()));
+        empleado.setFechaIngreso(LocalDate.now());
+        empleado.setTelefono(jTextTelefono.getText());
+        empleado.setPuesto(jTextPuesto.getText());
+
+        empleadoDao.actualizarEmpleado(empleado);
+    }//GEN-LAST:event_txtEditarMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -673,9 +717,9 @@ public class Empleados extends javax.swing.JFrame {
     private javax.swing.JTextField jTextCedula;
     private javax.swing.JTextField jTextCodEmpleado;
     private javax.swing.JTextField jTextEdad;
-    private javax.swing.JTextField jTextFechaIngreso;
     private javax.swing.JTextField jTextNombre;
     private javax.swing.JTextField jTextPuesto;
+    private javax.swing.JTextField jTextTelefono;
     private javax.swing.JPanel panelBotones1;
     private javax.swing.JPanel panelDatos1;
     private javax.swing.JPanel panelPrincipal3;
@@ -686,12 +730,12 @@ public class Empleados extends javax.swing.JFrame {
     private javax.swing.JLabel txtEdad;
     private javax.swing.JLabel txtEditar;
     private javax.swing.JLabel txtEliminarUsuario2;
-    private javax.swing.JLabel txtFechaIngreso1;
     private javax.swing.JLabel txtInventarioPanel1;
     private javax.swing.JLabel txtListarUsuario1;
     private javax.swing.JLabel txtMesasPanel3;
     private javax.swing.JLabel txtNombre;
     private javax.swing.JLabel txtPuesto;
+    private javax.swing.JLabel txtTelefono;
     private javax.swing.JLabel txtUsuariosPanel1;
     private javax.swing.JLabel txtVentasPanel1;
     private javax.swing.JLabel userName3;
