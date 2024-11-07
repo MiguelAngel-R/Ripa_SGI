@@ -169,6 +169,9 @@ public class Menu extends javax.swing.JFrame {
         btnUsuariosTxt.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         btnUsuariosTxt.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cuenta-de-usuario.png"))); // NOI18N
         btnUsuariosTxt.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnUsuariosTxtMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnUsuariosTxtMouseEntered(evt);
             }
@@ -380,6 +383,15 @@ public class Menu extends javax.swing.JFrame {
     private void btnVentasTxtMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnVentasTxtMouseClicked
 
     }//GEN-LAST:event_btnVentasTxtMouseClicked
+
+    private void btnUsuariosTxtMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnUsuariosTxtMouseClicked
+        Usuarios user = new Usuarios();
+        Usuarios.setUsuario(usuario);
+        user.setUserName();
+        user.setVisible(true);
+        this.setVisible(false);
+        
+    }//GEN-LAST:event_btnUsuariosTxtMouseClicked
 
     /**
      * @param args the command line arguments

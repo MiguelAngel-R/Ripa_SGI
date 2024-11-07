@@ -8,7 +8,10 @@ import ClasesObjeto.Empleado;
 import datos.EmpleadoDAO;
 import java.awt.Color;
 import java.time.LocalDate;
+import java.util.List;
+import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -69,8 +72,8 @@ public class Empleados extends javax.swing.JFrame {
         txtPuesto = new javax.swing.JLabel();
         btnAgregar = new javax.swing.JPanel();
         txtAgregar = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jList2 = new javax.swing.JList<>();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaEmpleados = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -218,7 +221,7 @@ public class Empleados extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelPrincipal3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(Logo3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 590, Short.MAX_VALUE)
                 .addComponent(btnMesasPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnVentasPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -256,6 +259,9 @@ public class Empleados extends javax.swing.JFrame {
         txtListarUsuario1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtListarUsuario1.setText("Listar");
         txtListarUsuario1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtListarUsuario1MouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtListarUsuario1MouseEntered(evt);
             }
@@ -323,6 +329,9 @@ public class Empleados extends javax.swing.JFrame {
         txtEliminarUsuario2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEliminarUsuario2.setText("Eliminar");
         txtEliminarUsuario2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtEliminarUsuario2MouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtEliminarUsuario2MouseEntered(evt);
             }
@@ -512,16 +521,27 @@ public class Empleados extends javax.swing.JFrame {
                 .addComponent(txtPuesto, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jTextPuesto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
 
-        jList2.setBackground(new java.awt.Color(255, 243, 232));
-        jList2.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
+        tablaEmpleados.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Codigo", "Cedula", "Nombre", "Apellidos", "Edad", "Telefono", "Fecha De Ingreso", "Puesto"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Integer.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.Object.class, java.lang.String.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
         });
-        jScrollPane2.setViewportView(jList2);
+        tablaEmpleados.setToolTipText("");
+        jScrollPane1.setViewportView(tablaEmpleados);
 
         javax.swing.GroupLayout bgUsuarios2Layout = new javax.swing.GroupLayout(bgUsuarios2);
         bgUsuarios2.setLayout(bgUsuarios2Layout);
@@ -532,9 +552,9 @@ public class Empleados extends javax.swing.JFrame {
             .addGroup(bgUsuarios2Layout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(panelDatos1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 391, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1)
+                .addContainerGap())
         );
         bgUsuarios2Layout.setVerticalGroup(
             bgUsuarios2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -542,8 +562,10 @@ public class Empleados extends javax.swing.JFrame {
                 .addComponent(panelPrincipal3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(bgUsuarios2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 443, Short.MAX_VALUE)
-                    .addComponent(panelDatos1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(panelDatos1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(bgUsuarios2Layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(panelBotones1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -552,7 +574,7 @@ public class Empleados extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 847, Short.MAX_VALUE)
+            .addGap(0, 1284, Short.MAX_VALUE)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(bgUsuarios2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -645,7 +667,7 @@ public class Empleados extends javax.swing.JFrame {
 
         empleadoDao.insertarEmpleado(empleado);
 
-        JOptionPane.showMessageDialog(null, "Empleado ingresado exitosamente");
+        
     }//GEN-LAST:event_txtAgregarMouseClicked
 
     private void txtEditarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEditarMouseClicked
@@ -663,6 +685,33 @@ public class Empleados extends javax.swing.JFrame {
 
         empleadoDao.actualizarEmpleado(empleado);
     }//GEN-LAST:event_txtEditarMouseClicked
+
+    private void txtEliminarUsuario2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEliminarUsuario2MouseClicked
+        EmpleadoDAO empleadoDao = new EmpleadoDAO();
+        
+        empleadoDao.eliminarEmpleado(Integer.parseInt(jTextCodEmpleado.getText()));
+    }//GEN-LAST:event_txtEliminarUsuario2MouseClicked
+
+    private void txtListarUsuario1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtListarUsuario1MouseClicked
+        EmpleadoDAO empleadoDao = new EmpleadoDAO();
+        List<Empleado> empleados = empleadoDao.Listar();
+        DefaultTableModel model = (DefaultTableModel) tablaEmpleados.getModel();  
+        model.setNumRows(empleados.size());
+        int i = 0;
+        for (Empleado empleado : empleados) {
+            tablaEmpleados.setValueAt(empleado.getCodigo(), i, 0);
+            tablaEmpleados.setValueAt(empleado.getCedula(), i, 1);
+            tablaEmpleados.setValueAt(empleado.getNombre(), i, 2);
+            tablaEmpleados.setValueAt(empleado.getApellidos(), i, 3);
+            tablaEmpleados.setValueAt(empleado.getEdad(), i, 4);
+            tablaEmpleados.setValueAt(empleado.getTelefono(), i, 5);
+            tablaEmpleados.setValueAt(empleado.getFechaIngreso(), i, 6);
+            tablaEmpleados.setValueAt(empleado.getPuesto(), i, 7);
+            i++;
+        }
+        
+       
+    }//GEN-LAST:event_txtListarUsuario1MouseClicked
 
     /**
      * @param args the command line arguments
@@ -711,8 +760,7 @@ public class Empleados extends javax.swing.JFrame {
     private javax.swing.JPanel btnMesasPanel3;
     private javax.swing.JPanel btnUsuariosPanel1;
     private javax.swing.JPanel btnVentasPanel1;
-    private javax.swing.JList<String> jList2;
-    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextApellido;
     private javax.swing.JTextField jTextCedula;
     private javax.swing.JTextField jTextCodEmpleado;
@@ -723,6 +771,7 @@ public class Empleados extends javax.swing.JFrame {
     private javax.swing.JPanel panelBotones1;
     private javax.swing.JPanel panelDatos1;
     private javax.swing.JPanel panelPrincipal3;
+    private javax.swing.JTable tablaEmpleados;
     private javax.swing.JLabel txtAgregar;
     private javax.swing.JLabel txtApellido;
     private javax.swing.JLabel txtCedula;

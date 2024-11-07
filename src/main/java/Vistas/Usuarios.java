@@ -3,7 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vistas;
+import ClasesObjeto.Usuario;
+import datos.UsuarioDAO;
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author Ander
@@ -13,9 +18,24 @@ public class Usuarios extends javax.swing.JFrame {
     /**
      * Creates new form Usuarios
      */
+    
+    private static Usuario usuario;
     public Usuarios() {
         initComponents();
     }
+
+    public static Usuario getUsuario() {
+        return usuario;
+    }
+
+    public static void setUsuario(Usuario usuario) {
+        Usuarios.usuario = usuario;
+    }
+    
+    public void setUserName(){
+        userName.setText(usuario.getUsuario());        
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -55,8 +75,8 @@ public class Usuarios extends javax.swing.JFrame {
         txtContraseña = new javax.swing.JLabel();
         jTextRol = new javax.swing.JTextField();
         txtRol = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jList1 = new javax.swing.JList<>();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tablaUsuarios = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -204,7 +224,7 @@ public class Usuarios extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelPrincipalLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(Logo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 107, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnMesasPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnVentasPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -242,6 +262,9 @@ public class Usuarios extends javax.swing.JFrame {
         txtCrearUsuario.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtCrearUsuario.setText("Crear");
         txtCrearUsuario.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtCrearUsuarioMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtCrearUsuarioMouseEntered(evt);
             }
@@ -274,6 +297,9 @@ public class Usuarios extends javax.swing.JFrame {
         txtListarUsuario.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtListarUsuario.setText("Listar");
         txtListarUsuario.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtListarUsuarioMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtListarUsuarioMouseEntered(evt);
             }
@@ -306,6 +332,9 @@ public class Usuarios extends javax.swing.JFrame {
         txtEliminarUsuario.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEliminarUsuario.setText("Eliminar");
         txtEliminarUsuario.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtEliminarUsuarioMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtEliminarUsuarioMouseEntered(evt);
             }
@@ -420,13 +449,23 @@ public class Usuarios extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jList1.setBackground(new java.awt.Color(255, 243, 232));
-        jList1.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
+        tablaUsuarios.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "usuario", "contraseña", "rol"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
         });
-        jScrollPane1.setViewportView(jList1);
+        jScrollPane2.setViewportView(tablaUsuarios);
 
         javax.swing.GroupLayout bgUsuariosLayout = new javax.swing.GroupLayout(bgUsuarios);
         bgUsuarios.setLayout(bgUsuariosLayout);
@@ -437,8 +476,8 @@ public class Usuarios extends javax.swing.JFrame {
             .addGroup(bgUsuariosLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(panelDatos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 391, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         bgUsuariosLayout.setVerticalGroup(
@@ -448,7 +487,9 @@ public class Usuarios extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(bgUsuariosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(panelDatos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 419, Short.MAX_VALUE))
+                    .addGroup(bgUsuariosLayout.createSequentialGroup()
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addGap(18, 18, 18)
                 .addComponent(panelBotones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -523,6 +564,42 @@ public class Usuarios extends javax.swing.JFrame {
         btnEliminarUsuario.setBackground(new Color (121, 159, 202));
     }//GEN-LAST:event_txtEliminarUsuarioMouseExited
 
+    private void txtCrearUsuarioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCrearUsuarioMouseClicked
+        Usuario usuario = new Usuario();
+        UsuarioDAO usuarioDao = new UsuarioDAO();
+        
+        usuario.setUsuario(jTextNombreusuario.getText());
+        usuario.setContraseña(jTextContraseña.getText());
+        usuario.setRoll(jTextRol.getText());
+        usuarioDao.crearUsuario(usuario, Integer.parseInt(jTextCodEmpleado.getText()));
+    }//GEN-LAST:event_txtCrearUsuarioMouseClicked
+
+    private void txtListarUsuarioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtListarUsuarioMouseClicked
+        UsuarioDAO usuarioDao = new UsuarioDAO();
+        List<Usuario> usuarios = usuarioDao.listarUsuarios();
+        
+        DefaultTableModel model = (DefaultTableModel) tablaUsuarios.getModel();  
+        model.setNumRows(usuarios.size());
+        int i = 0;
+        for (Usuario usuario : usuarios) {
+            tablaUsuarios.setValueAt(usuario.getUsuario(), i, 0);
+            tablaUsuarios.setValueAt(usuario.getContraseña(), i, 1);
+            tablaUsuarios.setValueAt(usuario.getRoll(), i, 2);
+            i++;
+        }
+    }//GEN-LAST:event_txtListarUsuarioMouseClicked
+
+    private void txtEliminarUsuarioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEliminarUsuarioMouseClicked
+        UsuarioDAO usuarioDao = new UsuarioDAO();
+        Usuario usuario = new Usuario();
+        
+        usuario.setUsuario(jTextNombreusuario.getText());
+        usuario.setContraseña(jTextContraseña.getText());
+        usuario.setRoll(jTextRol.getText());
+        
+        usuarioDao.eliminarUsuario(usuario,  Integer.parseInt(jTextCodEmpleado.getText()));
+    }//GEN-LAST:event_txtEliminarUsuarioMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -569,8 +646,7 @@ public class Usuarios extends javax.swing.JFrame {
     private javax.swing.JPanel btnMesasPanel;
     private javax.swing.JPanel btnUsuariosPanel;
     private javax.swing.JPanel btnVentasPanel;
-    private javax.swing.JList<String> jList1;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextField jTextCodEmpleado;
     private javax.swing.JTextField jTextContraseña;
     private javax.swing.JTextField jTextNombreusuario;
@@ -578,6 +654,7 @@ public class Usuarios extends javax.swing.JFrame {
     private javax.swing.JPanel panelBotones;
     private javax.swing.JPanel panelDatos;
     private javax.swing.JPanel panelPrincipal;
+    private javax.swing.JTable tablaUsuarios;
     private javax.swing.JLabel txtCodEmpleado;
     private javax.swing.JLabel txtContraseña;
     private javax.swing.JLabel txtCrearUsuario;

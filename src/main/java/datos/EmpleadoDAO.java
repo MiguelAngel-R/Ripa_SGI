@@ -6,6 +6,7 @@ import java.sql.*;
 import java.util.*;
 import java.sql.Date;
 import java.time.LocalDate;
+import javax.swing.JOptionPane;
 
 public class EmpleadoDAO {
     
@@ -62,7 +63,7 @@ public class EmpleadoDAO {
         try {
             //inicio de la conexion 
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("call insertar_empleado(?, ?, ?, ?, ?, ?, ?);");
+            stmt = conn.prepareStatement("call insertar_empleado(?, ?, ?, ?, ?, ?, ?, ?);");
             
             //se cargan los datos a enviar
             stmt.setInt(1, empleado.getCodigo());
@@ -72,8 +73,10 @@ public class EmpleadoDAO {
             stmt.setInt(5, empleado.getEdad());            
             stmt.setDate(6, Date.valueOf(empleado.getFechaIngreso()));
             stmt.setString(7, empleado.getPuesto());
+            stmt.setString(8, empleado.getTelefono());
             //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Empleado ingresado exitosamente");
         } catch (SQLException ex) {
             ex.printStackTrace(System.out);
         }
@@ -98,7 +101,7 @@ public class EmpleadoDAO {
         try {
             //incio de la conexion
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("call actualizar_empleado(?, ?, ?, ?, ?, ?, ?);");
+            stmt = conn.prepareStatement("call actualizar_empleado(?, ?, ?, ?, ?, ?, ?, ?);");
             
             //se cargan los datos a enviar
             stmt.setInt(1, empleado.getCodigo());
@@ -108,9 +111,11 @@ public class EmpleadoDAO {
             stmt.setInt(5, empleado.getEdad());
             stmt.setDate(6, Date.valueOf(empleado.getFechaIngreso()));
             stmt.setString(7, empleado.getPuesto());
+            stmt.setString(8, empleado.getTelefono());
             
             //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Empleado actualizado exitosamente");
         } catch (SQLException ex) {
             ex.printStackTrace(System.out);
         }finally{
@@ -141,7 +146,7 @@ public class EmpleadoDAO {
             
             //se ejecuta el query con los datos cargados
             stmt.executeUpdate();
-            resultado = "se elimino correctamente el empleado con su usuario";
+            JOptionPane.showMessageDialog(null, "Empleado eliminado exitosamente");
         } catch (SQLException ex) {
             ex.printStackTrace();
             System.out.println("no se pudo eliminar el error");
