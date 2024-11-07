@@ -566,10 +566,12 @@ public class Mesas extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPagarMouseExited
 
     private void txtAbrirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAbrirMouseClicked
-//        System.out.println("mesa #" + selecmesa.getClientProperty("mesa"));  
+        System.out.println("mesa #" + selecmesa.getClientProperty("mesa"));  
         NuevaVenta nuevaVenta = new NuevaVenta();
+        nuevaVenta.setIdMesa((Integer) selecmesa.getClientProperty("mesa"));
+        NuevaVenta.setVentaEnMesa(ventaEnMesa);
         nuevaVenta.setVisible(true);
-        this.setVisible(false);
+//        this.setVisible(false);
         
     }//GEN-LAST:event_txtAbrirMouseClicked
 
