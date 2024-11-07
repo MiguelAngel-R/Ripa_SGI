@@ -448,6 +448,7 @@
                     <Property name="text" type="java.lang.String" value="Editar"/>
                   </Properties>
                   <Events>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtEditarMouseClicked"/>
                     <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtEditarMouseEntered"/>
                     <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtEditarMouseExited"/>
                   </Events>
@@ -516,7 +517,7 @@
                       <EmptySpace pref="78" max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="txtPuesto" min="-2" max="-2" attributes="0"/>
-                          <Component id="txtFechaIngreso1" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtTelefono" min="-2" max="-2" attributes="0"/>
                           <Component id="txtNombre" min="-2" max="-2" attributes="0"/>
                           <Component id="txtEdad" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="jTextEdad" alignment="0" min="-2" pref="221" max="-2" attributes="0"/>
@@ -530,7 +531,7 @@
                               <Component id="jTextApellido" alignment="1" min="-2" pref="221" max="-2" attributes="0"/>
                           </Group>
                           <Component id="jTextPuesto" alignment="0" min="-2" pref="221" max="-2" attributes="0"/>
-                          <Component id="jTextFechaIngreso" alignment="0" min="-2" pref="221" max="-2" attributes="0"/>
+                          <Component id="jTextTelefono" alignment="0" min="-2" pref="221" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="btnAgregar" min="-2" max="-2" attributes="0"/>
@@ -567,9 +568,9 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="jTextEdad" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
-                      <Component id="txtFechaIngreso1" min="-2" pref="21" max="-2" attributes="0"/>
+                      <Component id="txtTelefono" min="-2" pref="21" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="jTextFechaIngreso" min="-2" max="-2" attributes="0"/>
+                      <Component id="jTextTelefono" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="txtPuesto" min="-2" pref="21" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
@@ -670,14 +671,14 @@
                 <Property name="text" type="java.lang.String" value="Edad"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JTextField" name="jTextFechaIngreso">
+            <Component class="javax.swing.JTextField" name="jTextTelefono">
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="da" green="e5" red="f0" type="rgb"/>
                 </Property>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="txtFechaIngreso1">
+            <Component class="javax.swing.JLabel" name="txtTelefono">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Myanmar Text" size="14" style="0"/>
@@ -685,7 +686,7 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="11" green="35" red="63" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Fecha de Ingreso"/>
+                <Property name="text" type="java.lang.String" value="Telefono"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="jTextPuesto">
@@ -746,6 +747,7 @@
                     <Property name="text" type="java.lang.String" value="Agregar"/>
                   </Properties>
                   <Events>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtAgregarMouseClicked"/>
                     <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtAgregarMouseEntered"/>
                     <EventHandler event="mouseExited" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="txtAgregarMouseExited"/>
                   </Events>
