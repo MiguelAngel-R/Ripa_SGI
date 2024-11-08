@@ -16,13 +16,15 @@ public class Mesas extends javax.swing.JFrame {
     private static JLabel selecmesa;
     private Usuario usuario;
     static List<VentaMesa> ventaEnMesa;
+    private static JPanel panelSeleccionado = null;
+    
     /**
      * Creates new form Mesass
      */
     public Mesas() {
         initComponents();
         this.setLocationRelativeTo(null);
-        this.verificarVentaMesa();        
+        verificarVentaMesa();        
     }
     
     //metodo get que permite obtener el usuario que tiene la sesion iniciada
@@ -72,11 +74,11 @@ public class Mesas extends javax.swing.JFrame {
                     }
                     else{
                         //sino esta vacia se pone en color verde
-                        panelMesa.setBackground(new Color(88,204,16));
+                        panelMesa.setBackground(new Color(0,167,71));
                     }
                     
                     //se carga a la mesa un label por medio del metodo LMesa
-                    panelMesa.add(LMesa(nmesa));                
+                    panelMesa.add(LMesa(nmesa, panelMesa));                
                     
                     //se asigna la posicion a la mesa dentro del panel mesas
                     gbc.gridx = j; 
@@ -95,7 +97,7 @@ public class Mesas extends javax.swing.JFrame {
     }
     
     //metodo que permite crear las etiquetas para cada mesa
-    private JLabel LMesa(int nmesa){
+    private JLabel LMesa(int nmesa, JPanel panelMesa){
         //se crea una etiqueta para una mesa
         JLabel labelmesa = new JLabel();
         //se agregan las dimensiones de la etiqueta
@@ -113,6 +115,7 @@ public class Mesas extends javax.swing.JFrame {
             @Override
             public void mouseClicked(MouseEvent e) {
                 selecmesa = (JLabel) e.getSource();
+                seleccionarPanel(panelMesa);                
 //                String valor = (String) selecmesa.getClientProperty("mesa");
 //                System.out.println("Panel seleccionado: " + valor);
             }
@@ -122,6 +125,17 @@ public class Mesas extends javax.swing.JFrame {
         
         //se retorna la etiqueta
         return labelmesa;
+    }
+    
+     private static void seleccionarPanel(JPanel panel) {        
+
+        if (panelSeleccionado != null) {
+            panelSeleccionado.setBorder(null);
+        }        
+        
+        panelSeleccionado = panel;
+        panelSeleccionado.setBorder(BorderFactory.createLineBorder(new Color(182,193,210), 5));
+        
     }
     
     //metodo que me permite traer las mesas de la base de datos
@@ -148,7 +162,7 @@ public class Mesas extends javax.swing.JFrame {
     }
     
     //metodo que me permite revisar si la lista de ventaEnMesa esta vacia
-    private void verificarVentaMesa(){
+    public void verificarVentaMesa(){
         //se crea una condicion que veifica si la lista es null 
         if (this.ventaEnMesa == null) {
             //si es null se llama el metodo que llena la lista de ventaEnMesa
@@ -681,8 +695,9 @@ public class Mesas extends javax.swing.JFrame {
         NuevaVenta nuevaVenta = new NuevaVenta();
         nuevaVenta.setIdMesa((Integer) selecmesa.getClientProperty("mesa"));
         NuevaVenta.setVentaEnMesa(ventaEnMesa);
+        nuevaVenta.VerificarVentaMesa();
         nuevaVenta.setVisible(true);
-//        this.setVisible(false);
+        this.setVisible(false);
         
     }//GEN-LAST:event_txtAbrirMouseClicked
 

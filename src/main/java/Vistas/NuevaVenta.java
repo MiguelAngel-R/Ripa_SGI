@@ -14,6 +14,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.Box;
@@ -33,9 +34,11 @@ public class NuevaVenta extends javax.swing.JFrame {
     JPanel cargaProduc = new JPanel();
     private Venta venta;
     private static JLabel selectCategoria;
+    private static JLabel selectProducto;
     static List<Producto> ProductoCategoria; 
     private List<Categoria> categorias;
-   
+    private List<Producto> productos = new ArrayList<>();
+    private int codigo = 0;
     
     /**
      * Creates new form NuevaVenta
@@ -78,7 +81,8 @@ public class NuevaVenta extends javax.swing.JFrame {
                 //estan previamente cargados
                 if (ventaMesa.getVenta() != null) {
                     // si la condicion se cumple entonces se muestran los productos ya cargados antes en el panel
-                    cargarProductosPanel(ventaMesa.getVenta().getProductos());
+                    productos = ventaMesa.getVenta().getProductos();
+                    cargarProductosPanel(productos);
                 }
             }
         }
@@ -96,7 +100,7 @@ public class NuevaVenta extends javax.swing.JFrame {
         cargaProducto.setLayout(new BoxLayout(cargaProducto, BoxLayout.Y_AXIS));
         
         //creamos un for que me permita iterar los porductos que ya estan asociados a una mesa
-        for (int i = 0; i < 1; i++) {
+        for (Producto producto: productos) {
             //se crea un nuevo panel para el producto a cargar en el panel de productos de venta
             JPanel panelProducto = new JPanel();
             //se dan las dimensiones al panel del producto 
@@ -105,13 +109,41 @@ public class NuevaVenta extends javax.swing.JFrame {
             //se asigna un color al panel
             panelProducto.setBackground(new Color(210,213,207));
             //se llama el metodo Lproducto que devuelve un label el cual se adiere al panel producto
-//            panelProducto.add(LProducto());
+            panelProducto.add(LProductoBloqueProductos(producto));
             //se adiere el panel producto al panel cargar producto
             cargaProducto.add(panelProducto);            
             cargaProducto.add(Box.createVerticalStrut(10));
         }
         //se carga el producto al bloque mesas
         bloqueMesas.add(cargaProducto);      
+    }
+    
+    public JLabel LProductoBloqueProductos(Producto producto){
+         //se crea una etiqueta
+        JLabel labelProducto = new JLabel();
+        //se asigna su tamaño
+        labelProducto.setPreferredSize(new Dimension(294,60));
+        //se asigna la posicion del texto
+        labelProducto.setHorizontalAlignment(SwingConstants.CENTER);
+        labelProducto.setVerticalAlignment(SwingConstants.TOP);
+        //se asigna el texto
+        labelProducto.setText(producto.getNombreProducto() + "\n" + producto.getStrockProducto());
+        labelProducto.putClientProperty("producto", producto.getIdProducto());
+        //se crea una instacia de mouseAdapter al cual se sobrescribe el metodo mouseclicked  para capturar la mesa que se clikea
+//        MouseAdapter mouseAdapter = new MouseAdapter() {
+//            @Override
+//            public void mouseClicked(MouseEvent e) {
+//                selectProducto = (JLabel) e.getSource();
+//                aderirProductos();
+//                cargarProductosPanel(productos);
+////              
+//            }
+//        };
+//        //se carga el objeto mouseAdapter para que la etiqueta quede con el evento
+//        labelProducto.addMouseListener(mouseAdapter);
+            
+        //se retorna la etiqueta del producto
+        return labelProducto;
     }
     
     //metodo que permite asignar una etiquita a un producto
@@ -125,18 +157,19 @@ public class NuevaVenta extends javax.swing.JFrame {
         labelProducto.setVerticalAlignment(SwingConstants.TOP);
         //se asigna el texto
         labelProducto.setText(producto);
-        
-//        //se crea una instacia de mouseAdapter al cual se sobrescribe el metodo mouseclicked  para capturar la mesa que se clikea
-//        MouseAdapter mouseAdapter = new MouseAdapter() {
-//            @Override
-//            public void mouseClicked(MouseEvent e) {
-//                selecmesa = (JLabel) e.getSource();
-////                String valor = (String) selecmesa.getClientProperty("mesa");
-////                System.out.println("Panel seleccionado: " + valor);
-//            }
-//        };
-//        //se carga el objeto mouseAdapter para que la etiqueta quede con el evento
-//        labelmesa.addMouseListener(mouseAdapter);
+        labelProducto.putClientProperty("producto", idProducto);
+        //se crea una instacia de mouseAdapter al cual se sobrescribe el metodo mouseclicked  para capturar la mesa que se clikea
+        MouseAdapter mouseAdapter = new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                selectProducto = (JLabel) e.getSource();
+                aderirProductos();
+                cargarProductosPanel(productos);
+//              
+            }
+        };
+        //se carga el objeto mouseAdapter para que la etiqueta quede con el evento
+        labelProducto.addMouseListener(mouseAdapter);
             
         //se retorna la etiqueta del producto
         return labelProducto;
@@ -144,14 +177,19 @@ public class NuevaVenta extends javax.swing.JFrame {
     
     //metodo que permite crear la etiqueta para cada categoria
     public  JLabel LCategoria(String categoria, int idCategoria){        
-        //se crea 
+        //se crea la etiqueta para cada categoria
         JLabel labelCategoria = new JLabel();
+        //se asigna su tamaño
         labelCategoria.setPreferredSize(new Dimension(294,60));
+        //se asigna la posicion del tecto dentro de la etiqueta
         labelCategoria.setHorizontalAlignment(SwingConstants.CENTER);
         labelCategoria.setVerticalAlignment(SwingConstants.TOP);
+        //se carga el texto a la etiqueta
         labelCategoria.setText(categoria);
+        //se le asigna un identificador unico a la etiqueta
         labelCategoria.putClientProperty("categoria", idCategoria);
         
+        //se crea una instancia de mouseAdapter para crear un evento que escuchara cuando se de click en la etiqueta
         MouseAdapter mouseAdapter = new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -161,8 +199,9 @@ public class NuevaVenta extends javax.swing.JFrame {
                 desplegarProductosCategoria();
             }
         };
-            
+        //se carga el mouseAdapter a la etiqueta    
         labelCategoria.addMouseListener(mouseAdapter);
+        //se retorna la etiqueta
         return labelCategoria;
     }
     
@@ -289,11 +328,61 @@ public class NuevaVenta extends javax.swing.JFrame {
         bloqueCategorias.add(cargarProductos);
     }
     
-    public void guardarProductosVenta(){
+    //metodo que permite ir cargando los productos seleccionados a la lista de productos
+    public void aderirProductos(){
+        Producto product;
+        boolean bandera = true;
         
-        
+        for (Producto producto : productos) {
+            if (producto.getIdProducto() == (Integer)selectProducto.getClientProperty("producto")) {
+                producto.setStrockProducto(producto.getStrockProducto() + 1);
+                bandera = false;
+                break;
+            }
+        }       
+                    
+        if (bandera == true) {
+            for (Producto producto : ProductoCategoria) {
+                if (producto.getIdProducto() == (Integer)selectProducto.getClientProperty("producto")) {
+                    product = new Producto();
+                    product.setIdProducto(producto.getIdProducto());
+                    product.setNombreProducto(producto.getNombreProducto());
+                    product.setPrecioProducto(producto.getPrecioProducto());
+                    product.setStrockProducto(1);
+                    productos.add(product);
+                }
+            }
+        }            
+    
+       
         
     }
+    
+    public void guardarProductosVenta(){
+        Venta venta = new Venta();
+        int total = 0;
+        
+        for (Producto producto : productos) {
+            total += producto.getPrecioProducto() * producto.getStrockProducto();
+        }
+        venta.setProductos(productos);
+        venta.setTotal(total);
+        venta.setFecha(LocalDate.now());
+//        venta.setVendedor(vendedor);
+        
+        for (VentaMesa ventaMesa : ventaEnMesa) {
+            if (idMesa == ventaMesa.getMesa().getIdMesa()) {
+                ventaMesa.setVenta(venta);
+                break;
+            }
+        }
+        
+    }
+    
+    
+//    public void verificarCodigo(){
+//        EmpleadoDAO
+//    }
     
     
     
@@ -767,27 +856,10 @@ public class NuevaVenta extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPagarMouseExited
 
     private void txtAbrirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAbrirMouseClicked
-        
-//        cargaProduc.setBackground(new Color(240,229,218));
-//        cargaProduc.setLayout(new BoxLayout(cargaProduc, BoxLayout.Y_AXIS));
-//        
-//        
-//        JPanel panelProducto = new JPanel();
-//        panelProducto.setPreferredSize(new Dimension(290, 60));
-//        panelProducto.setMaximumSize(new Dimension(290, 60));
-//        panelProducto.setBackground(new Color(210,213,207));
-//        panelProducto.add(LProducto());
-//        
-//            
-//        cargaProduc.add(panelProducto);
-//        cargaProduc.add(Box.createVerticalStrut(10));
-//        bloqueMesas.add(cargaProduc);  
-        
-        for (VentaMesa ventaMesa : ventaEnMesa) {
-            if (ventaMesa.getMesa().getIdMesa() == this.idMesa) {
-                ventaMesa.setVenta(venta);
-            }
-        }        
+        guardarProductosVenta();
+        Mesas mesa = new Mesas();
+        mesa.setVisible(true);        
+        this.setVisible(false);        
         
     }//GEN-LAST:event_txtAbrirMouseClicked
 

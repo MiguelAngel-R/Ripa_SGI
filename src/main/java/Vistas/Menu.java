@@ -59,7 +59,6 @@ public class Menu extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(817, 580));
         setMinimumSize(new java.awt.Dimension(817, 580));
-        setPreferredSize(new java.awt.Dimension(800, 580));
         setResizable(false);
         setSize(new java.awt.Dimension(800, 500));
 
