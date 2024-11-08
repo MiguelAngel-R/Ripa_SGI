@@ -25,64 +25,90 @@ public class Mesas extends javax.swing.JFrame {
         this.verificarVentaMesa();        
     }
     
+    //metodo get que permite obtener el usuario que tiene la sesion iniciada
     public Usuario getUsuario() {
         return usuario;
     }
 
+    //metodo set que permite guardar el usuario que inicio sesion
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
     }
     
+    //metodo que permite cargar el nombre de usuario a la interfas
     public void setUserNameText() {
         this.userName.setText(this.usuario.getUsuario());
     }
     
+    //metodo que permite cargar las mesas en el panel de las mesas
     public void cargarMesas(){           
-        
+        //se crea un panel que va a contener las mesas
         JPanel cargaMesas = new JPanel();
+        //se asigna un color al panel
         cargaMesas.setBackground(new Color(240,229,218));
+        //Se asigna un latyout que permita manipular el espacio y la posicion de los componentes que se agregaran
         cargaMesas.setLayout(new GridBagLayout());
         
+        //se crea un objeto GridBagConstraints que permita manipular las posiciones de los componentes dentro del panel de mesa
         GridBagConstraints gbc = new GridBagConstraints();
+        //se asigna un borde a cada mesa que se agregara al panel de mesa
         gbc.insets = new Insets(5, 5, 5, 5);
-      
+        
+        //se crea un contador para manipular correctamente los objetos de la mesa
         int nmesa = 1;
+        //se crea dos for anidados para manejar las filas y las colmunas dentro del panel de mesas
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 6; j++) {
+                //se verifica que el tamaño de la lista de mesas sea mayor o igual a el contador de mesas para mostrar el numero de mesas correcto
                 if (nmesa <= ventaEnMesa.size()) {
+                    //se crea un panel el cual actuara como una mesa
                     JPanel panelMesa = new JPanel();
+                    //se asigna el tamaño al panel mesa
                     panelMesa.setPreferredSize(new Dimension(114,96));   
-                        
+                    //se verifica que la mesa no tenga una venta cargada    
                     if (ventaEnMesa.get(nmesa - 1).getVenta() == null) {
+                        //se asigna el color de la mesa cuando esta vacia
                         panelMesa.setBackground(new Color(210,213,207));                        
                     }
                     else{
+                        //sino esta vacia se pone en color verde
                         panelMesa.setBackground(new Color(88,204,16));
                     }
                     
+                    //se carga a la mesa un label por medio del metodo LMesa
                     panelMesa.add(LMesa(nmesa));                
-
+                    
+                    //se asigna la posicion a la mesa dentro del panel mesas
                     gbc.gridx = j; 
                     gbc.gridy = i;
-                    cargaMesas.add(panelMesa,gbc);                             
+                    //se carga al panel mesas la mesa con su posicion
+                    cargaMesas.add(panelMesa,gbc);                   
+                    //se incrementa el contador para la siguiente mesa
                     nmesa += 1;                               
                 }
             }
         }
-           
+        //se carga el panel de mesas al bloque mesas, para agregarle un scroll   
         bloqueMesas.add(cargaMesas);      
 
         
     }
     
+    //metodo que permite crear las etiquetas para cada mesa
     private JLabel LMesa(int nmesa){
+        //se crea una etiqueta para una mesa
         JLabel labelmesa = new JLabel();
+        //se agregan las dimensiones de la etiqueta
         labelmesa.setPreferredSize(new Dimension(114,96));
+        //se asigna la posicion del texto dentro de la etiqueta
         labelmesa.setHorizontalAlignment(SwingConstants.CENTER);
         labelmesa.setVerticalAlignment(SwingConstants.TOP);
+        //se asigna el texto en la etiqueta
         labelmesa.setText("mesa " + nmesa);
+        //se asina un identificador el cual me permitira saber el numero de la mesa
         labelmesa.putClientProperty("mesa", nmesa);
         
+        //se crea una instacia de mouseAdapter al cual se sobrescribe el metodo mouseclicked  para capturar la mesa que se clikea
         MouseAdapter mouseAdapter = new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -91,32 +117,45 @@ public class Mesas extends javax.swing.JFrame {
 //                System.out.println("Panel seleccionado: " + valor);
             }
         };
-
+        //se carga el objeto mouseAdapter para que la etiqueta quede con el evento
         labelmesa.addMouseListener(mouseAdapter);
         
+        //se retorna la etiqueta
         return labelmesa;
     }
     
+    //metodo que me permite traer las mesas de la base de datos
     public final void llenarVentaEnMesa(){
+        //se crea un objeto de mesaDao
         MesaDAO mesaDao = new MesaDAO();  
 //        Venta venta = new Venta();
+        //se crea una instancia de la clase VentaMesa
         VentaMesa ventaMesa;
+        //se inicializa la lista VentaEnMesa para agregar los objetos de ventaMesa
         this.ventaEnMesa = new ArrayList<>();
+        //se crea un for que me permite iterar las mesas traidas de la base de datos
         for (Mesa mesa : mesaDao.listarEstados()) {
+            //se inicializa un nuevo objeto de ventamesa
             ventaMesa = new VentaMesa();
+            //se guarda la mesa traida de la base de datos al objeto ventaMesa
             ventaMesa.setMesa(mesa);
+            //se carga la ventaMesa a la lista de ventaMesas
             this.ventaEnMesa.add(ventaMesa);            
         }
 //        ventaEnMesa.get(3).setVenta(venta);
+        //se llama el metodo cargarMesas para mostrar las mesas de la base de datos
         cargarMesas();
     }
     
+    //metodo que me permite revisar si la lista de ventaEnMesa esta vacia
     private void verificarVentaMesa(){
-        
+        //se crea una condicion que veifica si la lista es null 
         if (this.ventaEnMesa == null) {
+            //si es null se llama el metodo que llena la lista de ventaEnMesa
             llenarVentaEnMesa();
         }    
         else{
+            //si la lista no esta vacia se llama el metodo que despliega las mesas en el panel de mesas
             cargarMesas();
         }
     }

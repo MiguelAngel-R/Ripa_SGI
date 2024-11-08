@@ -19,7 +19,7 @@ public class CategoriaDAO {
         List<Categoria> categorias = new ArrayList<>();
         try {
             conn = Conexion.getConetion();
-            stmt = conn.prepareStatement("select * from categorias;");
+            stmt = conn.prepareStatement("select * from categoria;");
             rs = stmt.executeQuery();
             while (rs.next()) {                
                 

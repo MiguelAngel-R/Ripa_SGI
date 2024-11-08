@@ -4,7 +4,9 @@
  */
 package Vistas;
 import ClasesObjeto.*;
+import datos.CategoriaDAO;
 import datos.ProductoCategoriaDAO;
+import datos.ProductoDAO;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
@@ -31,7 +33,9 @@ public class NuevaVenta extends javax.swing.JFrame {
     JPanel cargaProduc = new JPanel();
     private Venta venta;
     private static JLabel selectCategoria;
-    static List<ProductoCategoria> ProductoCategoria; 
+    static List<Producto> ProductoCategoria; 
+    private List<Categoria> categorias;
+   
     
     /**
      * Creates new form NuevaVenta
@@ -40,6 +44,7 @@ public class NuevaVenta extends javax.swing.JFrame {
         initComponents();
         this.setLocationRelativeTo(null); 
 //        VerificarVentaMesa();
+        obtenerCategorias();
         desplegarCategorias();
     }
     
@@ -61,11 +66,6 @@ public class NuevaVenta extends javax.swing.JFrame {
     //obtiene el id de una mesa, para relacionar una venta
     public void setIdMesa(int idMesa) {
         this.idMesa = idMesa;
-    }
-    
-    //
-    public void obtenerCategoria(){
-        ProductoCategoriaDAO prDao = new ProductoCategoriaDAO();
     }
     
     //metodo que permite identificar si hay una venta ya cargada a una mesa
@@ -105,83 +105,188 @@ public class NuevaVenta extends javax.swing.JFrame {
             //se asigna un color al panel
             panelProducto.setBackground(new Color(210,213,207));
             //se llama el metodo Lproducto que devuelve un label el cual se adiere al panel producto
-            panelProducto.add(LProducto());
+//            panelProducto.add(LProducto());
             //se adiere el panel producto al panel cargar producto
-            cargaProducto.add(panelProducto);
-            //Se
+            cargaProducto.add(panelProducto);            
             cargaProducto.add(Box.createVerticalStrut(10));
         }
-
+        //se carga el producto al bloque mesas
         bloqueMesas.add(cargaProducto);      
     }
     
-    public  JLabel LProducto(){        
-        
+    //metodo que permite asignar una etiquita a un producto
+    public  JLabel LProducto(String producto, int idProducto){        
+        //se crea una etiqueta
         JLabel labelProducto = new JLabel();
+        //se asigna su tamaño
         labelProducto.setPreferredSize(new Dimension(294,60));
+        //se asigna la posicion del texto
         labelProducto.setHorizontalAlignment(SwingConstants.CENTER);
         labelProducto.setVerticalAlignment(SwingConstants.TOP);
-        labelProducto.setText("prducto ");
-            
+        //se asigna el texto
+        labelProducto.setText(producto);
         
+//        //se crea una instacia de mouseAdapter al cual se sobrescribe el metodo mouseclicked  para capturar la mesa que se clikea
+//        MouseAdapter mouseAdapter = new MouseAdapter() {
+//            @Override
+//            public void mouseClicked(MouseEvent e) {
+//                selecmesa = (JLabel) e.getSource();
+////                String valor = (String) selecmesa.getClientProperty("mesa");
+////                System.out.println("Panel seleccionado: " + valor);
+//            }
+//        };
+//        //se carga el objeto mouseAdapter para que la etiqueta quede con el evento
+//        labelmesa.addMouseListener(mouseAdapter);
+            
+        //se retorna la etiqueta del producto
         return labelProducto;
     }
     
-    public  JLabel LCategoria(String categoria){        
-        
-        JLabel labelProducto = new JLabel();
-        labelProducto.setPreferredSize(new Dimension(294,60));
-        labelProducto.setHorizontalAlignment(SwingConstants.CENTER);
-        labelProducto.setVerticalAlignment(SwingConstants.TOP);
-        labelProducto.setText("prducto ");
+    //metodo que permite crear la etiqueta para cada categoria
+    public  JLabel LCategoria(String categoria, int idCategoria){        
+        //se crea 
+        JLabel labelCategoria = new JLabel();
+        labelCategoria.setPreferredSize(new Dimension(294,60));
+        labelCategoria.setHorizontalAlignment(SwingConstants.CENTER);
+        labelCategoria.setVerticalAlignment(SwingConstants.TOP);
+        labelCategoria.setText(categoria);
+        labelCategoria.putClientProperty("categoria", idCategoria);
         
         MouseAdapter mouseAdapter = new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 selectCategoria = (JLabel) e.getSource();    
+                bloqueCategorias.removeAll();
+                obtenerProductosCategoria();
                 desplegarProductosCategoria();
             }
         };
             
-        
-        return labelProducto;
+        labelCategoria.addMouseListener(mouseAdapter);
+        return labelCategoria;
     }
     
+    //metodo que me permite obtener las categorias de la base de datos
+    public void obtenerCategorias(){
+        CategoriaDAO categoriaDao = new CategoriaDAO();
+        this.categorias = categoriaDao.listarCategorias();
+    }
+    
+    //metodo que permite  desplegar las categorias dentro del panel de categorias
     public void desplegarCategorias(){
         
-        JPanel cargaProducto = new JPanel();
-        cargaProducto.setBackground(new Color(240,229,218));
-        cargaProducto.setLayout(new GridBagLayout());
+        //se crea un panel que va a contener las categorias
+        JPanel cargarCategoria = new JPanel();
+        //se le asigna el color al panel de las categorias
+        cargarCategoria.setBackground(new Color(240,229,218));       
+        cargarCategoria.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints(); 
          
+        //se asigna la posicion desde donde se van a empezar a cargar las categorias
         gbc.gridy = GridBagConstraints.RELATIVE; 
         gbc.anchor = GridBagConstraints.NORTHWEST; 
         gbc.fill = GridBagConstraints.HORIZONTAL; 
         gbc.weightx = 1.0;
+        //se asigna un borde a cada categoria
         gbc.insets = new Insets(5, 5, 5, 5);
         
+        //se crea un contador que me permitira mostrar todas las categorias de la base de datos
+        int nCategoria = 1;
+        //se crean dos for anidados para recorrer las filas y las columnas del panel de categorias
         for (int i = 0; i < 1; i++) {
             for (int j = 0; j < 5; j++) {
-                JPanel panelProducto = new JPanel();
-                panelProducto.setPreferredSize(new Dimension(100, 100));
-                panelProducto.setMaximumSize(new Dimension(100, 100));
-                panelProducto.setBackground(new Color(210,213,207));
-                gbc.gridx = j;
-                gbc.gridy = i;
-                panelProducto.add(LCategoria(" "));
+                //creamos una condicion que me permite revisar si ya se cargaron todas las categorias
+                if (nCategoria <= this.categorias.size()) {
+                    
+                    //se crea un panel por categoria
+                    JPanel panelCategoria = new JPanel();
+                    //se asigna el tamaño al panel
+                    panelCategoria.setPreferredSize(new Dimension(100, 100));                
+                    panelCategoria.setMaximumSize(new Dimension(100, 100));
+                    //se asigna el color al panel
+                    panelCategoria.setBackground(new Color(210,213,207));
+                    //se genera la posicion donde se cargara el panel
+                    gbc.gridx = j;
+                    gbc.gridy = i;
+                    //se crea la etiqueta para la categoria y se carga en el panel de la categoria
+                    panelCategoria.add(LCategoria(this.categorias.get(nCategoria - 1).getCategoria(), this.categorias.get(nCategoria - 1).getIdCategoria() ));
 
-                cargaProducto.add(panelProducto, gbc);                
+                    //se carga el panelcategoria al panel de categorias 
+                    cargarCategoria.add(panelCategoria, gbc);                
+                }
+                else{
+                    break;
+                }
+                //se incrementa la categoria
+                nCategoria++;
             }
         }
         
+        //se asigna el lugar de donde iniciara  el despliegue de las categorias
         gbc.weighty = 1.0;
-        cargaProducto.add(Box.createVerticalGlue(), gbc);
-
-        bloqueCategorias.add(cargaProducto);
+        cargarCategoria.add(Box.createVerticalGlue(), gbc);
+        
+        //se carga el panel de las categorias para asignarle un scroll
+        bloqueCategorias.add(cargarCategoria);
+    }
+        
+    //metodo que permite obtener los productos de la categoria en la base de datos
+    public void obtenerProductosCategoria(){
+        ProductoDAO productoDao = new ProductoDAO();        
+        ProductoCategoria = productoDao.productosPorCategoria((Integer) selectCategoria.getClientProperty("categoria"));        
     }
     
     public void desplegarProductosCategoria(){
-        bloqueCategorias.removeAll();
+        //se crea un panel que va a contener las categorias
+        JPanel cargarProductos = new JPanel();
+        //se le asigna el color al panel de las categorias
+        cargarProductos.setBackground(new Color(240,229,218));       
+        cargarProductos.setLayout(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints(); 
+         
+        //se asigna la posicion desde donde se van a empezar a cargar las categorias
+        gbc.gridy = GridBagConstraints.RELATIVE; 
+        gbc.anchor = GridBagConstraints.NORTHWEST; 
+        gbc.fill = GridBagConstraints.HORIZONTAL; 
+        gbc.weightx = 1.0;
+        //se asigna un borde a cada categoria
+        gbc.insets = new Insets(5, 5, 5, 5);
+        
+        //se crea un contador que me permitira mostrar todas las categorias de la base de datos
+        int nProducto = 1;
+        
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 5; j++) {
+                //creamos una condicion que me permite revisar si ya se cargaron todas las categorias
+                if (nProducto <= ProductoCategoria.size()) {
+                    
+                    //se crea un panel por categoria
+                    JPanel panelProducto = new JPanel();
+                    //se asigna el tamaño al panel
+                    panelProducto.setPreferredSize(new Dimension(100, 100));                
+                    panelProducto.setMaximumSize(new Dimension(100, 100));
+                    //se asigna el color al panel
+                    panelProducto.setBackground(new Color(210,213,207));
+                    //se genera la posicion donde se cargara el panel
+                    gbc.gridx = j;
+                    gbc.gridy = i;
+                    //se crea la etiqueta para la categoria y se carga en el panel de la categoria
+                    panelProducto.add(LProducto(ProductoCategoria.get(nProducto - 1).getNombreProducto(), ProductoCategoria.get(nProducto - 1).getIdProducto()));
+
+                    //se carga el panelcategoria al panel de categorias 
+                    cargarProductos.add(panelProducto, gbc);                
+                }
+                else{
+                    break;
+                }
+                //se incrementa la categoria
+                nProducto++;
+            }
+        }
+        gbc.weighty = 1.0;
+        cargarProductos.add(Box.createVerticalGlue(), gbc);
+
+        bloqueCategorias.add(cargarProductos);
     }
     
     public void guardarProductosVenta(){
@@ -544,6 +649,9 @@ public class NuevaVenta extends javax.swing.JFrame {
 
         iconAtras.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Flecha.png"))); // NOI18N
         iconAtras.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                iconAtrasMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 iconAtrasMouseEntered(evt);
             }
@@ -714,6 +822,11 @@ public class NuevaVenta extends javax.swing.JFrame {
     private void txtProductosPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseExited
         btnProductosPanel.setBackground(new Color(210, 213, 207));
     }//GEN-LAST:event_txtProductosPanelMouseExited
+
+    private void iconAtrasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_iconAtrasMouseClicked
+        bloqueCategorias.removeAll();
+        desplegarCategorias();
+    }//GEN-LAST:event_iconAtrasMouseClicked
 
     /**
      * @param args the command line arguments
