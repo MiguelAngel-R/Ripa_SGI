@@ -40,14 +40,18 @@ public class Empleados extends javax.swing.JFrame {
         UserIcon3 = new javax.swing.JLabel();
         Logo3 = new javax.swing.JLabel();
         userName3 = new javax.swing.JLabel();
-        btnMesasPanel3 = new javax.swing.JPanel();
-        txtMesasPanel3 = new javax.swing.JLabel();
-        btnVentasPanel1 = new javax.swing.JPanel();
+        btnMesasPanel = new javax.swing.JPanel();
+        txtMesasPanel = new javax.swing.JLabel();
+        btnVentasPanel = new javax.swing.JPanel();
         txtVentasPanel1 = new javax.swing.JLabel();
-        btnUsuariosPanel1 = new javax.swing.JPanel();
-        txtUsuariosPanel1 = new javax.swing.JLabel();
-        btnInventarioPanel1 = new javax.swing.JPanel();
+        btnUsuariosPanel = new javax.swing.JPanel();
+        txtUsuariosPanel = new javax.swing.JLabel();
+        btnInventarioPanel = new javax.swing.JPanel();
         txtInventarioPanel1 = new javax.swing.JLabel();
+        btnProductosPanel = new javax.swing.JPanel();
+        txtProductosPanel = new javax.swing.JLabel();
+        btnEmpleadosPanel = new javax.swing.JPanel();
+        txtEmpleadosPanel = new javax.swing.JLabel();
         panelBotones1 = new javax.swing.JPanel();
         btnListarUsuario1 = new javax.swing.JPanel();
         txtListarUsuario1 = new javax.swing.JLabel();
@@ -89,39 +93,39 @@ public class Empleados extends javax.swing.JFrame {
         userName3.setForeground(new java.awt.Color(99, 53, 17));
         userName3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
-        btnMesasPanel3.setBackground(new java.awt.Color(210, 213, 207));
+        btnMesasPanel.setBackground(new java.awt.Color(210, 213, 207));
 
-        txtMesasPanel3.setBackground(new java.awt.Color(99, 53, 17));
-        txtMesasPanel3.setForeground(new java.awt.Color(99, 53, 17));
-        txtMesasPanel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        txtMesasPanel3.setText("Mesas");
-        txtMesasPanel3.addMouseListener(new java.awt.event.MouseAdapter() {
+        txtMesasPanel.setBackground(new java.awt.Color(99, 53, 17));
+        txtMesasPanel.setForeground(new java.awt.Color(99, 53, 17));
+        txtMesasPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtMesasPanel.setText("Mesas");
+        txtMesasPanel.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                txtMesasPanel3MouseEntered(evt);
+                txtMesasPanelMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                txtMesasPanel3MouseExited(evt);
+                txtMesasPanelMouseExited(evt);
             }
         });
 
-        javax.swing.GroupLayout btnMesasPanel3Layout = new javax.swing.GroupLayout(btnMesasPanel3);
-        btnMesasPanel3.setLayout(btnMesasPanel3Layout);
-        btnMesasPanel3Layout.setHorizontalGroup(
-            btnMesasPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(btnMesasPanel3Layout.createSequentialGroup()
+        javax.swing.GroupLayout btnMesasPanelLayout = new javax.swing.GroupLayout(btnMesasPanel);
+        btnMesasPanel.setLayout(btnMesasPanelLayout);
+        btnMesasPanelLayout.setHorizontalGroup(
+            btnMesasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnMesasPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtMesasPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 101, Short.MAX_VALUE)
+                .addComponent(txtMesasPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 101, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        btnMesasPanel3Layout.setVerticalGroup(
-            btnMesasPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btnMesasPanel3Layout.createSequentialGroup()
+        btnMesasPanelLayout.setVerticalGroup(
+            btnMesasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btnMesasPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtMesasPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(txtMesasPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        btnVentasPanel1.setBackground(new java.awt.Color(210, 213, 207));
+        btnVentasPanel.setBackground(new java.awt.Color(210, 213, 207));
 
         txtVentasPanel1.setForeground(new java.awt.Color(99, 53, 17));
         txtVentasPanel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -135,55 +139,55 @@ public class Empleados extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout btnVentasPanel1Layout = new javax.swing.GroupLayout(btnVentasPanel1);
-        btnVentasPanel1.setLayout(btnVentasPanel1Layout);
-        btnVentasPanel1Layout.setHorizontalGroup(
-            btnVentasPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(btnVentasPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout btnVentasPanelLayout = new javax.swing.GroupLayout(btnVentasPanel);
+        btnVentasPanel.setLayout(btnVentasPanelLayout);
+        btnVentasPanelLayout.setHorizontalGroup(
+            btnVentasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnVentasPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(txtVentasPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        btnVentasPanel1Layout.setVerticalGroup(
-            btnVentasPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(btnVentasPanel1Layout.createSequentialGroup()
+        btnVentasPanelLayout.setVerticalGroup(
+            btnVentasPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnVentasPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(txtVentasPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        btnUsuariosPanel1.setBackground(new java.awt.Color(163, 166, 161));
+        btnUsuariosPanel.setBackground(new java.awt.Color(210, 213, 207));
 
-        txtUsuariosPanel1.setForeground(new java.awt.Color(99, 53, 17));
-        txtUsuariosPanel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        txtUsuariosPanel1.setText("Usuarios");
-        txtUsuariosPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
+        txtUsuariosPanel.setForeground(new java.awt.Color(99, 53, 17));
+        txtUsuariosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtUsuariosPanel.setText("Usuarios");
+        txtUsuariosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                txtUsuariosPanel1MouseEntered(evt);
+                txtUsuariosPanelMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                txtUsuariosPanel1MouseExited(evt);
+                txtUsuariosPanelMouseExited(evt);
             }
         });
 
-        javax.swing.GroupLayout btnUsuariosPanel1Layout = new javax.swing.GroupLayout(btnUsuariosPanel1);
-        btnUsuariosPanel1.setLayout(btnUsuariosPanel1Layout);
-        btnUsuariosPanel1Layout.setHorizontalGroup(
-            btnUsuariosPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(btnUsuariosPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout btnUsuariosPanelLayout = new javax.swing.GroupLayout(btnUsuariosPanel);
+        btnUsuariosPanel.setLayout(btnUsuariosPanelLayout);
+        btnUsuariosPanelLayout.setHorizontalGroup(
+            btnUsuariosPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnUsuariosPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtUsuariosPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
+                .addComponent(txtUsuariosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        btnUsuariosPanel1Layout.setVerticalGroup(
-            btnUsuariosPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(btnUsuariosPanel1Layout.createSequentialGroup()
+        btnUsuariosPanelLayout.setVerticalGroup(
+            btnUsuariosPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnUsuariosPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtUsuariosPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(txtUsuariosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        btnInventarioPanel1.setBackground(new java.awt.Color(210, 213, 207));
+        btnInventarioPanel.setBackground(new java.awt.Color(210, 213, 207));
 
         txtInventarioPanel1.setForeground(new java.awt.Color(99, 53, 17));
         txtInventarioPanel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -197,20 +201,82 @@ public class Empleados extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout btnInventarioPanel1Layout = new javax.swing.GroupLayout(btnInventarioPanel1);
-        btnInventarioPanel1.setLayout(btnInventarioPanel1Layout);
-        btnInventarioPanel1Layout.setHorizontalGroup(
-            btnInventarioPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(btnInventarioPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout btnInventarioPanelLayout = new javax.swing.GroupLayout(btnInventarioPanel);
+        btnInventarioPanel.setLayout(btnInventarioPanelLayout);
+        btnInventarioPanelLayout.setHorizontalGroup(
+            btnInventarioPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnInventarioPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(txtInventarioPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        btnInventarioPanel1Layout.setVerticalGroup(
-            btnInventarioPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btnInventarioPanel1Layout.createSequentialGroup()
+        btnInventarioPanelLayout.setVerticalGroup(
+            btnInventarioPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btnInventarioPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(txtInventarioPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        btnProductosPanel.setBackground(new java.awt.Color(210, 213, 207));
+
+        txtProductosPanel.setForeground(new java.awt.Color(99, 53, 17));
+        txtProductosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtProductosPanel.setText("Productos");
+        txtProductosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                txtProductosPanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                txtProductosPanelMouseExited(evt);
+            }
+        });
+
+        javax.swing.GroupLayout btnProductosPanelLayout = new javax.swing.GroupLayout(btnProductosPanel);
+        btnProductosPanel.setLayout(btnProductosPanelLayout);
+        btnProductosPanelLayout.setHorizontalGroup(
+            btnProductosPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnProductosPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(txtProductosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        btnProductosPanelLayout.setVerticalGroup(
+            btnProductosPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btnProductosPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(txtProductosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        btnEmpleadosPanel.setBackground(new java.awt.Color(163, 166, 161));
+
+        txtEmpleadosPanel.setForeground(new java.awt.Color(99, 53, 17));
+        txtEmpleadosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtEmpleadosPanel.setText("Empleados");
+        txtEmpleadosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                txtEmpleadosPanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                txtEmpleadosPanelMouseExited(evt);
+            }
+        });
+
+        javax.swing.GroupLayout btnEmpleadosPanelLayout = new javax.swing.GroupLayout(btnEmpleadosPanel);
+        btnEmpleadosPanel.setLayout(btnEmpleadosPanelLayout);
+        btnEmpleadosPanelLayout.setHorizontalGroup(
+            btnEmpleadosPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnEmpleadosPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(txtEmpleadosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        btnEmpleadosPanelLayout.setVerticalGroup(
+            btnEmpleadosPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btnEmpleadosPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(txtEmpleadosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -221,15 +287,19 @@ public class Empleados extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelPrincipal3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(Logo3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 590, Short.MAX_VALUE)
-                .addComponent(btnMesasPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(210, 210, 210)
+                .addComponent(btnMesasPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(btnVentasPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnVentasPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(btnUsuariosPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnUsuariosPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(btnInventarioPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnInventarioPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnProductosPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnEmpleadosPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 150, Short.MAX_VALUE)
                 .addComponent(userName3, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(UserIcon3)
@@ -242,11 +312,13 @@ public class Empleados extends javax.swing.JFrame {
             .addGroup(panelPrincipal3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(panelPrincipal3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnMesasPanel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnMesasPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(Logo3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE)
-                    .addComponent(btnUsuariosPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnInventarioPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnVentasPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnUsuariosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnInventarioPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnVentasPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnEmpleadosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnProductosPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -362,9 +434,9 @@ public class Empleados extends javax.swing.JFrame {
         panelBotones1Layout.setHorizontalGroup(
             panelBotones1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelBotones1Layout.createSequentialGroup()
-                .addGap(85, 85, 85)
+                .addGap(42, 42, 42)
                 .addComponent(btnListarUsuario1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(107, 107, 107)
+                .addGap(18, 18, 18)
                 .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnEliminarUsuario2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -588,36 +660,36 @@ public class Empleados extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtMesasPanel3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel3MouseEntered
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtMesasPanel3MouseEntered
+    private void txtMesasPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanelMouseEntered
+        btnMesasPanel.setBackground(new Color(193, 196, 190));
+    }//GEN-LAST:event_txtMesasPanelMouseEntered
 
-    private void txtMesasPanel3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel3MouseExited
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtMesasPanel3MouseExited
+    private void txtMesasPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanelMouseExited
+        btnMesasPanel.setBackground(new Color(210, 213, 207));
+    }//GEN-LAST:event_txtMesasPanelMouseExited
 
     private void txtVentasPanel1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtVentasPanel1MouseEntered
-        // TODO add your handling code here:
+        btnVentasPanel.setBackground(new Color(193, 196, 190));
     }//GEN-LAST:event_txtVentasPanel1MouseEntered
 
     private void txtVentasPanel1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtVentasPanel1MouseExited
-        // TODO add your handling code here:
+        btnVentasPanel.setBackground(new Color(210, 213, 207));
     }//GEN-LAST:event_txtVentasPanel1MouseExited
 
-    private void txtUsuariosPanel1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanel1MouseEntered
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtUsuariosPanel1MouseEntered
+    private void txtUsuariosPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanelMouseEntered
+        btnUsuariosPanel.setBackground(new Color(193, 196, 190));
+    }//GEN-LAST:event_txtUsuariosPanelMouseEntered
 
-    private void txtUsuariosPanel1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanel1MouseExited
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtUsuariosPanel1MouseExited
+    private void txtUsuariosPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanelMouseExited
+        btnUsuariosPanel.setBackground(new Color(210, 213, 207));
+    }//GEN-LAST:event_txtUsuariosPanelMouseExited
 
     private void txtInventarioPanel1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtInventarioPanel1MouseEntered
-        // TODO add your handling code here:
+        btnInventarioPanel.setBackground(new Color(193, 196, 190));
     }//GEN-LAST:event_txtInventarioPanel1MouseEntered
 
     private void txtInventarioPanel1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtInventarioPanel1MouseExited
-        // TODO add your handling code here:
+        btnInventarioPanel.setBackground(new Color(210, 213, 207));
     }//GEN-LAST:event_txtInventarioPanel1MouseExited
 
     private void txtAgregarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAgregarMouseEntered
@@ -713,6 +785,22 @@ public class Empleados extends javax.swing.JFrame {
        
     }//GEN-LAST:event_txtListarUsuario1MouseClicked
 
+    private void txtProductosPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseEntered
+        btnProductosPanel.setBackground(new Color(193, 196, 190));
+    }//GEN-LAST:event_txtProductosPanelMouseEntered
+
+    private void txtProductosPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseExited
+        btnProductosPanel.setBackground(new Color(210, 213, 207));
+    }//GEN-LAST:event_txtProductosPanelMouseExited
+
+    private void txtEmpleadosPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEmpleadosPanelMouseEntered
+        btnEmpleadosPanel.setBackground(new Color(193, 196, 190));
+    }//GEN-LAST:event_txtEmpleadosPanelMouseEntered
+
+    private void txtEmpleadosPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEmpleadosPanelMouseExited
+        btnEmpleadosPanel.setBackground(new Color(163, 166, 161));
+    }//GEN-LAST:event_txtEmpleadosPanelMouseExited
+
     /**
      * @param args the command line arguments
      */
@@ -755,11 +843,13 @@ public class Empleados extends javax.swing.JFrame {
     private javax.swing.JPanel btnAgregar;
     private javax.swing.JPanel btnEditar;
     private javax.swing.JPanel btnEliminarUsuario2;
-    private javax.swing.JPanel btnInventarioPanel1;
+    private javax.swing.JPanel btnEmpleadosPanel;
+    private javax.swing.JPanel btnInventarioPanel;
     private javax.swing.JPanel btnListarUsuario1;
-    private javax.swing.JPanel btnMesasPanel3;
-    private javax.swing.JPanel btnUsuariosPanel1;
-    private javax.swing.JPanel btnVentasPanel1;
+    private javax.swing.JPanel btnMesasPanel;
+    private javax.swing.JPanel btnProductosPanel;
+    private javax.swing.JPanel btnUsuariosPanel;
+    private javax.swing.JPanel btnVentasPanel;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextApellido;
     private javax.swing.JTextField jTextCedula;
@@ -779,13 +869,15 @@ public class Empleados extends javax.swing.JFrame {
     private javax.swing.JLabel txtEdad;
     private javax.swing.JLabel txtEditar;
     private javax.swing.JLabel txtEliminarUsuario2;
+    private javax.swing.JLabel txtEmpleadosPanel;
     private javax.swing.JLabel txtInventarioPanel1;
     private javax.swing.JLabel txtListarUsuario1;
-    private javax.swing.JLabel txtMesasPanel3;
+    private javax.swing.JLabel txtMesasPanel;
     private javax.swing.JLabel txtNombre;
+    private javax.swing.JLabel txtProductosPanel;
     private javax.swing.JLabel txtPuesto;
     private javax.swing.JLabel txtTelefono;
-    private javax.swing.JLabel txtUsuariosPanel1;
+    private javax.swing.JLabel txtUsuariosPanel;
     private javax.swing.JLabel txtVentasPanel1;
     private javax.swing.JLabel userName3;
     // End of variables declaration//GEN-END:variables
