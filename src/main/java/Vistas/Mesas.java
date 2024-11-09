@@ -702,11 +702,11 @@ public class Mesas extends javax.swing.JFrame {
     }//GEN-LAST:event_txtAbrirMouseClicked
 
     private void txtNuevaVenta1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtNuevaVenta1MouseEntered
-        // TODO add your handling code here:
+        btnNuevaMesa.setBackground(new Color(182, 193, 210));
     }//GEN-LAST:event_txtNuevaVenta1MouseEntered
 
     private void txtNuevaVenta1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtNuevaVenta1MouseExited
-        // TODO add your handling code here:
+        btnNuevaMesa.setBackground(new Color(121, 159, 202));
     }//GEN-LAST:event_txtNuevaVenta1MouseExited
 
     private void txtNuevaVenta1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtNuevaVenta1MouseClicked
