@@ -15,13 +15,15 @@ import javax.swing.table.DefaultTableModel;
  */
 public class Usuarios extends javax.swing.JFrame {
 
+    private static Usuario usuario;
     /**
      * Creates new form Usuarios
      */
     
-    private static Usuario usuario;
     public Usuarios() {
         initComponents();
+        this.setLocationRelativeTo(null);
+        setUserName();
     }
 
     public static Usuario getUsuario() {
@@ -91,6 +93,11 @@ public class Usuarios extends javax.swing.JFrame {
         UserIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/avatar.png"))); // NOI18N
 
         Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Logo mini.png"))); // NOI18N
+        Logo.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                LogoMouseClicked(evt);
+            }
+        });
 
         userName.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
         userName.setForeground(new java.awt.Color(99, 53, 17));
@@ -103,6 +110,9 @@ public class Usuarios extends javax.swing.JFrame {
         txtMesasPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtMesasPanel.setText("Mesas");
         txtMesasPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtMesasPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtMesasPanelMouseEntered(evt);
             }
@@ -227,6 +237,9 @@ public class Usuarios extends javax.swing.JFrame {
         txtEmpleadosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEmpleadosPanel.setText("Empleados");
         txtEmpleadosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtEmpleadosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtEmpleadosPanelMouseEntered(evt);
             }
@@ -258,6 +271,9 @@ public class Usuarios extends javax.swing.JFrame {
         txtProductosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtProductosPanel.setText("Productos");
         txtProductosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtProductosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtProductosPanelMouseEntered(evt);
             }
@@ -687,6 +703,30 @@ public class Usuarios extends javax.swing.JFrame {
     private void txtProductosPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseExited
         btnProductosPanel.setBackground(new Color(210, 213, 207));
     }//GEN-LAST:event_txtProductosPanelMouseExited
+
+    private void txtMesasPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanelMouseClicked
+        Mesas mesas = new Mesas();
+        mesas.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtMesasPanelMouseClicked
+
+    private void txtProductosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseClicked
+        Productos productos = new Productos();
+        productos.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtProductosPanelMouseClicked
+
+    private void txtEmpleadosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEmpleadosPanelMouseClicked
+        Empleados empleados = new Empleados();
+        empleados.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtEmpleadosPanelMouseClicked
+
+    private void LogoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoMouseClicked
+        Menu menu = new Menu();
+        menu.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_LogoMouseClicked
 
     /**
      * @param args the command line arguments

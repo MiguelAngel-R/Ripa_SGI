@@ -148,7 +148,7 @@ public class EmpleadoDAO {
             stmt.executeUpdate();
             JOptionPane.showMessageDialog(null, "Empleado eliminado exitosamente");
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            ex.printStackTrace(System.out);
             System.out.println("no se pudo eliminar el error");
         }finally{
             //se cierra la conexion con la DB
@@ -162,6 +162,45 @@ public class EmpleadoDAO {
         }
         
         return resultado;
+    }
+    
+    public boolean verificarEmpleado(int codEmpleado){
+         //declaracion de las variables
+        Connection conn = null;
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        String resultado = "";
+        boolean bandera = false;
+        try {
+            //inicio de la conexion
+            conn = Conexion.getConetion();
+            stmt = conn.prepareStatement("select verificar_empleado(?);");
+            
+            //se cargan los datos a enviar
+            stmt.setInt(1, codEmpleado);
+            //se ejecuta el query con los datos cargados
+            rs = stmt.executeQuery();
+            
+            while (rs.next()) {                
+                if (rs.getInt(1) == 1) {
+                    bandera = true;
+                    break;
+                }
+            }            
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            System.out.println("no se pudo eliminar el error");
+        }finally{
+            //se cierra la conexion con la DB
+            try {
+                Conexion.close(stmt);
+                Conexion.close(conn);
+                
+            } catch (SQLException ex) {
+                ex.printStackTrace(System.out);
+            }
+        }
+        return bandera;
     }
     
     

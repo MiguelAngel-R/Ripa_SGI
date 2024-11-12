@@ -5,6 +5,7 @@
 package Vistas;
 import ClasesObjeto.*;
 import datos.CategoriaDAO;
+import datos.EmpleadoDAO;
 import datos.ProductoCategoriaDAO;
 import datos.ProductoDAO;
 import java.awt.Color;
@@ -20,6 +21,7 @@ import java.util.List;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 /**
@@ -39,17 +41,20 @@ public class NuevaVenta extends javax.swing.JFrame {
     private List<Categoria> categorias;
     private List<Producto> productos = new ArrayList<>();
     private int codigo = 0;
+    private static Usuario usuario;
     
     /**
      * Creates new form NuevaVenta
      */
     public NuevaVenta() {
         initComponents();
-        this.setLocationRelativeTo(null); 
-//        VerificarVentaMesa();
+        this.setLocationRelativeTo(null);
         obtenerCategorias();
         desplegarCategorias();
+        setUserNameTxt();
     }
+    
+    
     
     //devuelve una lista las mesas y sus ventas relacionadas
     public static List<VentaMesa> getVentaEnMesa() {
@@ -70,6 +75,19 @@ public class NuevaVenta extends javax.swing.JFrame {
     public void setIdMesa(int idMesa) {
         this.idMesa = idMesa;
     }
+
+    public static Usuario getUsuario() {
+        return usuario;
+    }
+
+    public static void setUsuario(Usuario usuario) {
+        NuevaVenta.usuario = usuario;
+    }
+
+    private void setUserNameTxt(){
+        this.userName.setText(NuevaVenta.usuario.getUsuario());
+    }
+    
     
     //metodo que permite identificar si hay una venta ya cargada a una mesa
     public void VerificarVentaMesa(){
@@ -124,10 +142,11 @@ public class NuevaVenta extends javax.swing.JFrame {
         //se asigna su tamaño
         labelProducto.setPreferredSize(new Dimension(294,60));
         //se asigna la posicion del texto
-        labelProducto.setHorizontalAlignment(SwingConstants.CENTER);
+        labelProducto.setHorizontalAlignment(SwingConstants.LEFT);
         labelProducto.setVerticalAlignment(SwingConstants.TOP);
         //se asigna el texto
-        labelProducto.setText(producto.getNombreProducto() + "\n" + producto.getStrockProducto());
+//        labelProducto.setText(producto.getNombreProducto() + "\n" + producto.getStrockProducto());
+        labelProducto.setText(String.format(" %1s  %40s", producto.getNombreProducto(), producto.getStrockProducto()));
         labelProducto.putClientProperty("producto", producto.getIdProducto());
         //se crea una instacia de mouseAdapter al cual se sobrescribe el metodo mouseclicked  para capturar la mesa que se clikea
 //        MouseAdapter mouseAdapter = new MouseAdapter() {
@@ -361,14 +380,15 @@ public class NuevaVenta extends javax.swing.JFrame {
     public void guardarProductosVenta(){
         Venta venta = new Venta();
         int total = 0;
-        
+        Empleado empleado = new Empleado();
+        empleado.setCodigo(this.codigo);
         for (Producto producto : productos) {
             total += producto.getPrecioProducto() * producto.getStrockProducto();
         }
         venta.setProductos(productos);
         venta.setTotal(total);
         venta.setFecha(LocalDate.now());
-//        venta.setVendedor(vendedor);
+        venta.setVendedor(empleado);
         
         for (VentaMesa ventaMesa : ventaEnMesa) {
             if (idMesa == ventaMesa.getMesa().getIdMesa()) {
@@ -380,9 +400,38 @@ public class NuevaVenta extends javax.swing.JFrame {
     }
     
     
-//    public void verificarCodigo(){
-//        EmpleadoDAO
-//    }
+    public void verificarCodigo(){
+        this.setVisible(true);
+        while (true) {
+            String valor = JOptionPane.showInputDialog(null, "Ingrese su codigo de empleado");
+            
+            if (valor != null) {
+                if (!valor.equals("")) {
+                    try {
+                        this.codigo = Integer.parseInt(valor);                        
+                        EmpleadoDAO empeladoDao = new EmpleadoDAO();
+                        if (empeladoDao.verificarEmpleado(this.codigo)) {
+                            break;                              
+                        }else{
+                            JOptionPane.showMessageDialog(null, "El codigo de empleado no existe, verifica tu codigo");
+                        }                    
+                    } catch (NumberFormatException e) {
+                        JOptionPane.showMessageDialog(null, "Ingrese un valor numerico");
+                    }
+                }
+                else{
+                    JOptionPane.showMessageDialog(null, "Por favor ingrese un codigo");
+                }
+            }
+            else{
+                Mesas mesa = new Mesas();
+                this.setVisible(false);
+                mesa.setVisible(true);
+                break;
+            }
+            
+        }
+    }
     
     
     
@@ -399,7 +448,7 @@ public class NuevaVenta extends javax.swing.JFrame {
         panelPrincipal1 = new javax.swing.JPanel();
         UserIcon1 = new javax.swing.JLabel();
         Logo1 = new javax.swing.JLabel();
-        userName1 = new javax.swing.JLabel();
+        userName = new javax.swing.JLabel();
         btnMesasPanel1 = new javax.swing.JPanel();
         txtMesasPanel1 = new javax.swing.JLabel();
         btnVentasPanel = new javax.swing.JPanel();
@@ -433,10 +482,15 @@ public class NuevaVenta extends javax.swing.JFrame {
         UserIcon1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/avatar.png"))); // NOI18N
 
         Logo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Logo mini.png"))); // NOI18N
+        Logo1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Logo1MouseClicked(evt);
+            }
+        });
 
-        userName1.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
-        userName1.setForeground(new java.awt.Color(99, 53, 17));
-        userName1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        userName.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        userName.setForeground(new java.awt.Color(99, 53, 17));
+        userName.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
         btnMesasPanel1.setBackground(new java.awt.Color(210, 213, 207));
 
@@ -445,6 +499,9 @@ public class NuevaVenta extends javax.swing.JFrame {
         txtMesasPanel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtMesasPanel1.setText("Mesas");
         txtMesasPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtMesasPanel1MouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtMesasPanel1MouseEntered(evt);
             }
@@ -507,6 +564,9 @@ public class NuevaVenta extends javax.swing.JFrame {
         txtUsuariosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtUsuariosPanel.setText("Usuarios");
         txtUsuariosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtUsuariosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtUsuariosPanelMouseEntered(evt);
             }
@@ -569,6 +629,9 @@ public class NuevaVenta extends javax.swing.JFrame {
         txtProductosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtProductosPanel.setText("Productos");
         txtProductosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtProductosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtProductosPanelMouseEntered(evt);
             }
@@ -600,6 +663,9 @@ public class NuevaVenta extends javax.swing.JFrame {
         txtEmpleadosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEmpleadosPanel.setText("Empleados");
         txtEmpleadosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtEmpleadosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtEmpleadosPanelMouseEntered(evt);
             }
@@ -645,7 +711,7 @@ public class NuevaVenta extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btnEmpleadosPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(userName1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(userName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(UserIcon1)
                 .addContainerGap())
@@ -653,7 +719,7 @@ public class NuevaVenta extends javax.swing.JFrame {
         panelPrincipal1Layout.setVerticalGroup(
             panelPrincipal1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(UserIcon1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(userName1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(userName, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(panelPrincipal1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(panelPrincipal1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -900,6 +966,36 @@ public class NuevaVenta extends javax.swing.JFrame {
         desplegarCategorias();
     }//GEN-LAST:event_iconAtrasMouseClicked
 
+    private void txtMesasPanel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel1MouseClicked
+        Mesas mesas = new Mesas();
+        mesas.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtMesasPanel1MouseClicked
+
+    private void txtUsuariosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanelMouseClicked
+        Usuarios usuarios = new Usuarios();
+        usuarios.setVisible(true);
+        this.setVisible(false);  
+    }//GEN-LAST:event_txtUsuariosPanelMouseClicked
+
+    private void txtProductosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseClicked
+        Productos productos = new Productos();
+        productos.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtProductosPanelMouseClicked
+
+    private void txtEmpleadosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEmpleadosPanelMouseClicked
+        Empleados empleados = new Empleados();
+        empleados.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtEmpleadosPanelMouseClicked
+
+    private void Logo1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Logo1MouseClicked
+        Menu menu = new Menu();
+        menu.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_Logo1MouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -960,6 +1056,6 @@ public class NuevaVenta extends javax.swing.JFrame {
     private javax.swing.JLabel txtProductosPanel;
     private javax.swing.JLabel txtUsuariosPanel;
     private javax.swing.JLabel txtVentasPanel;
-    private javax.swing.JLabel userName1;
+    private javax.swing.JLabel userName;
     // End of variables declaration//GEN-END:variables
 }

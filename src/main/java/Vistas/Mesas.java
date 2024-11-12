@@ -14,7 +14,7 @@ import java.util.List;
 public class Mesas extends javax.swing.JFrame {
 
     private static JLabel selecmesa;
-    private Usuario usuario;
+    private static Usuario usuario;
     static List<VentaMesa> ventaEnMesa;
     private static JPanel panelSeleccionado = null;
     
@@ -24,17 +24,18 @@ public class Mesas extends javax.swing.JFrame {
     public Mesas() {
         initComponents();
         this.setLocationRelativeTo(null);
-        verificarVentaMesa();        
+        verificarVentaMesa(); 
+        setUserNameText();
     }
     
     //metodo get que permite obtener el usuario que tiene la sesion iniciada
-    public Usuario getUsuario() {
+    public static Usuario getUsuario() {
         return usuario;
     }
 
     //metodo set que permite guardar el usuario que inicio sesion
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public static void setUsuario(Usuario usuario) {
+        Mesas.usuario = usuario;
     }
     
     //metodo que permite cargar el nombre de usuario a la interfas
@@ -127,15 +128,14 @@ public class Mesas extends javax.swing.JFrame {
         return labelmesa;
     }
     
-     private static void seleccionarPanel(JPanel panel) {        
+    private static void seleccionarPanel(JPanel panel) {        
 
         if (panelSeleccionado != null) {
             panelSeleccionado.setBorder(null);
         }        
         
         panelSeleccionado = panel;
-        panelSeleccionado.setBorder(BorderFactory.createLineBorder(new Color(182,193,210), 5));
-        
+        panelSeleccionado.setBorder(BorderFactory.createLineBorder(new Color(182,193,210), 5));        
     }
     
     //metodo que me permite traer las mesas de la base de datos
@@ -220,6 +220,11 @@ public class Mesas extends javax.swing.JFrame {
         UserIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/avatar.png"))); // NOI18N
 
         Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Logo mini.png"))); // NOI18N
+        Logo.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                LogoMouseClicked(evt);
+            }
+        });
 
         userName.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
         userName.setForeground(new java.awt.Color(99, 53, 17));
@@ -263,6 +268,9 @@ public class Mesas extends javax.swing.JFrame {
         txtVentasPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtVentasPanel.setText("Ventas");
         txtVentasPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtVentasPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtVentasPanelMouseEntered(evt);
             }
@@ -294,6 +302,9 @@ public class Mesas extends javax.swing.JFrame {
         txtUsuariosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtUsuariosPanel.setText("Usuarios");
         txtUsuariosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtUsuariosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtUsuariosPanelMouseEntered(evt);
             }
@@ -356,6 +367,9 @@ public class Mesas extends javax.swing.JFrame {
         txtEmpleadosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEmpleadosPanel.setText("Empleados");
         txtEmpleadosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtEmpleadosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtEmpleadosPanelMouseEntered(evt);
             }
@@ -387,6 +401,9 @@ public class Mesas extends javax.swing.JFrame {
         txtProductosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtProductosPanel.setText("Productos");
         txtProductosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtProductosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtProductosPanelMouseEntered(evt);
             }
@@ -493,6 +510,9 @@ public class Mesas extends javax.swing.JFrame {
         txtPagar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtPagar.setText("Pagar");
         txtPagar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtPagarMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtPagarMouseEntered(evt);
             }
@@ -692,12 +712,14 @@ public class Mesas extends javax.swing.JFrame {
 
     private void txtAbrirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtAbrirMouseClicked
         System.out.println("mesa #" + selecmesa.getClientProperty("mesa"));  
+        NuevaVenta.setUsuario(usuario);
         NuevaVenta nuevaVenta = new NuevaVenta();
         nuevaVenta.setIdMesa((Integer) selecmesa.getClientProperty("mesa"));
         NuevaVenta.setVentaEnMesa(ventaEnMesa);
         nuevaVenta.VerificarVentaMesa();
-        nuevaVenta.setVisible(true);
+//        nuevaVenta.setVisible(true);
         this.setVisible(false);
+        nuevaVenta.verificarCodigo();
         
     }//GEN-LAST:event_txtAbrirMouseClicked
 
@@ -731,6 +753,54 @@ public class Mesas extends javax.swing.JFrame {
     private void txtProductosPanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseExited
         btnProductosPanel.setBackground(new Color(210, 213, 207));
     }//GEN-LAST:event_txtProductosPanelMouseExited
+
+    private void txtPagarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPagarMouseClicked
+        for (VentaMesa ventaMesa : ventaEnMesa) {
+            if (ventaMesa.getMesa().getIdMesa() == (Integer) selecmesa.getClientProperty("mesa")) {
+                if (ventaMesa.getVenta() != null) {
+                    Pagos pagos = new Pagos();
+                    pagos.setVentaMesa(ventaMesa);
+                    Pagos.setVentaEnMesa(ventaEnMesa);
+                    pagos.mostrarVenta();
+                    pagos.setVisible(true);
+                    this.setVisible(false);
+                    break;
+                }
+                else{
+                    JOptionPane.showMessageDialog(null, "La mesa no tiene ninguna venta cargada");
+                    break;
+                }
+            }
+        }
+    }//GEN-LAST:event_txtPagarMouseClicked
+
+    private void txtVentasPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtVentasPanelMouseClicked
+        
+    }//GEN-LAST:event_txtVentasPanelMouseClicked
+
+    private void txtUsuariosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanelMouseClicked
+        Usuarios usuarios = new Usuarios();
+        usuarios.setVisible(true);
+        this.setVisible(false);        
+    }//GEN-LAST:event_txtUsuariosPanelMouseClicked
+
+    private void txtProductosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseClicked
+        Productos productos = new Productos();
+        productos.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtProductosPanelMouseClicked
+
+    private void txtEmpleadosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEmpleadosPanelMouseClicked
+        Empleados empleados = new Empleados();
+        empleados.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtEmpleadosPanelMouseClicked
+
+    private void LogoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LogoMouseClicked
+        Menu menu = new Menu();
+        menu.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_LogoMouseClicked
 
     /**
      * @param args the command line arguments

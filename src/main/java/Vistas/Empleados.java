@@ -1,10 +1,11 @@
-/*
+    /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vistas;
 
 import ClasesObjeto.Empleado;
+import ClasesObjeto.Usuario;
 import datos.EmpleadoDAO;
 import java.awt.Color;
 import java.time.LocalDate;
@@ -18,12 +19,28 @@ import javax.swing.table.DefaultTableModel;
  * @author Ander
  */
 public class Empleados extends javax.swing.JFrame {
+    
+    private static Usuario usuario;
 
     /**
      * Creates new form Empleados
      */
     public Empleados() {
         initComponents();
+        this.setLocationRelativeTo(null);
+        setUserNameTxt();
+    }
+    
+    public static Usuario getUsuario() {
+        return usuario;
+    }
+
+    public static void setUsuario(Usuario usuario) {
+        Empleados.usuario = usuario;
+    }
+
+    private void setUserNameTxt(){
+        this.userName.setText(Empleados.usuario.getUsuario());
     }
 
     /**
@@ -39,7 +56,7 @@ public class Empleados extends javax.swing.JFrame {
         panelPrincipal3 = new javax.swing.JPanel();
         UserIcon3 = new javax.swing.JLabel();
         Logo3 = new javax.swing.JLabel();
-        userName3 = new javax.swing.JLabel();
+        userName = new javax.swing.JLabel();
         btnMesasPanel = new javax.swing.JPanel();
         txtMesasPanel = new javax.swing.JLabel();
         btnVentasPanel = new javax.swing.JPanel();
@@ -88,10 +105,15 @@ public class Empleados extends javax.swing.JFrame {
         UserIcon3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/avatar.png"))); // NOI18N
 
         Logo3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Logo mini.png"))); // NOI18N
+        Logo3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Logo3MouseClicked(evt);
+            }
+        });
 
-        userName3.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
-        userName3.setForeground(new java.awt.Color(99, 53, 17));
-        userName3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        userName.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
+        userName.setForeground(new java.awt.Color(99, 53, 17));
+        userName.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
         btnMesasPanel.setBackground(new java.awt.Color(210, 213, 207));
 
@@ -100,6 +122,9 @@ public class Empleados extends javax.swing.JFrame {
         txtMesasPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtMesasPanel.setText("Mesas");
         txtMesasPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtMesasPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtMesasPanelMouseEntered(evt);
             }
@@ -162,6 +187,9 @@ public class Empleados extends javax.swing.JFrame {
         txtUsuariosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtUsuariosPanel.setText("Usuarios");
         txtUsuariosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtUsuariosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtUsuariosPanelMouseEntered(evt);
             }
@@ -224,6 +252,9 @@ public class Empleados extends javax.swing.JFrame {
         txtProductosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtProductosPanel.setText("Productos");
         txtProductosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtProductosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtProductosPanelMouseEntered(evt);
             }
@@ -300,7 +331,7 @@ public class Empleados extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btnEmpleadosPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 150, Short.MAX_VALUE)
-                .addComponent(userName3, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(userName, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(UserIcon3)
                 .addContainerGap())
@@ -308,7 +339,7 @@ public class Empleados extends javax.swing.JFrame {
         panelPrincipal3Layout.setVerticalGroup(
             panelPrincipal3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(UserIcon3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(userName3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(userName, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(panelPrincipal3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(panelPrincipal3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -801,6 +832,30 @@ public class Empleados extends javax.swing.JFrame {
         btnEmpleadosPanel.setBackground(new Color(163, 166, 161));
     }//GEN-LAST:event_txtEmpleadosPanelMouseExited
 
+    private void txtMesasPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanelMouseClicked
+        Mesas mesas = new Mesas();
+        mesas.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtMesasPanelMouseClicked
+
+    private void txtUsuariosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanelMouseClicked
+        Usuarios usuarios = new Usuarios();
+        usuarios.setVisible(true);
+        this.setVisible(false);  
+    }//GEN-LAST:event_txtUsuariosPanelMouseClicked
+
+    private void txtProductosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductosPanelMouseClicked
+        Productos productos = new Productos();
+        productos.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtProductosPanelMouseClicked
+
+    private void Logo3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Logo3MouseClicked
+        Menu menu = new Menu();
+        menu.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_Logo3MouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -879,6 +934,6 @@ public class Empleados extends javax.swing.JFrame {
     private javax.swing.JLabel txtTelefono;
     private javax.swing.JLabel txtUsuariosPanel;
     private javax.swing.JLabel txtVentasPanel1;
-    private javax.swing.JLabel userName3;
+    private javax.swing.JLabel userName;
     // End of variables declaration//GEN-END:variables
 }

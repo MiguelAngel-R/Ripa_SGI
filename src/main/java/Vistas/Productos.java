@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vistas;
+import ClasesObjeto.Usuario;
 import java.awt.Color;
 /**
  *
@@ -10,11 +11,27 @@ import java.awt.Color;
  */
 public class Productos extends javax.swing.JFrame {
 
+    private static Usuario usuario;
+
     /**
      * Creates new form Productos
      */
     public Productos() {
         initComponents();
+        this.setLocationRelativeTo(null);
+        setUserNameTxt();
+    }
+    
+     public static Usuario getUsuario() {
+        return usuario;
+    }
+
+    public static void setUsuario(Usuario usuario) {
+        Productos.usuario = usuario;
+    }
+
+    private void setUserNameTxt(){
+        this.userName3.setText(Productos.usuario.getUsuario());
     }
 
     /**
@@ -71,6 +88,11 @@ public class Productos extends javax.swing.JFrame {
         UserIcon3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/avatar.png"))); // NOI18N
 
         Logo3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Logo mini.png"))); // NOI18N
+        Logo3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Logo3MouseClicked(evt);
+            }
+        });
 
         userName3.setFont(new java.awt.Font("Myanmar Text", 0, 14)); // NOI18N
         userName3.setForeground(new java.awt.Color(99, 53, 17));
@@ -83,6 +105,9 @@ public class Productos extends javax.swing.JFrame {
         txtMesasPanel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtMesasPanel3.setText("Mesas");
         txtMesasPanel3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtMesasPanel3MouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtMesasPanel3MouseEntered(evt);
             }
@@ -145,6 +170,9 @@ public class Productos extends javax.swing.JFrame {
         txtUsuariosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtUsuariosPanel.setText("Usuarios");
         txtUsuariosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtUsuariosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtUsuariosPanelMouseEntered(evt);
             }
@@ -207,6 +235,9 @@ public class Productos extends javax.swing.JFrame {
         txtEmpleadosPanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEmpleadosPanel.setText("Empleados");
         txtEmpleadosPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtEmpleadosPanelMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtEmpleadosPanelMouseEntered(evt);
             }
@@ -536,7 +567,7 @@ public class Productos extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1)
                 .addContainerGap())
-            .addComponent(jPanelBotones, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1020, Short.MAX_VALUE)
+            .addComponent(jPanelBotones, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -565,11 +596,11 @@ public class Productos extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtMesasPanel3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel3MouseEntered
-        btnMesasPanel.setBackground(new Color(193, 196, 190));
+        btnMesasPanel3.setBackground(new Color(193, 196, 190));
     }//GEN-LAST:event_txtMesasPanel3MouseEntered
 
     private void txtMesasPanel3MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel3MouseExited
-        btnMesasPanel.setBackground(new Color(210, 213, 207));
+        btnMesasPanel3.setBackground(new Color(210, 213, 207));
     }//GEN-LAST:event_txtMesasPanel3MouseExited
 
     private void txtVentasPanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtVentasPanelMouseEntered
@@ -644,6 +675,30 @@ public class Productos extends javax.swing.JFrame {
         btnActualizar.setBackground(new Color(121, 159, 202));
     }//GEN-LAST:event_txtActualizarMouseExited
 
+    private void txtMesasPanel3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtMesasPanel3MouseClicked
+        Mesas mesas = new Mesas();
+        mesas.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtMesasPanel3MouseClicked
+
+    private void txtUsuariosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtUsuariosPanelMouseClicked
+        Usuarios usuarios = new Usuarios();
+        usuarios.setVisible(true);
+        this.setVisible(false);  
+    }//GEN-LAST:event_txtUsuariosPanelMouseClicked
+
+    private void txtEmpleadosPanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEmpleadosPanelMouseClicked
+        Empleados empleados = new Empleados();
+        empleados.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtEmpleadosPanelMouseClicked
+
+    private void Logo3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Logo3MouseClicked
+        Menu menu = new Menu();
+        menu.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_Logo3MouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -680,24 +735,14 @@ public class Productos extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel Logo;
-    private javax.swing.JLabel Logo1;
-    private javax.swing.JLabel Logo2;
     private javax.swing.JLabel Logo3;
-    private javax.swing.JLabel UserIcon;
-    private javax.swing.JLabel UserIcon1;
-    private javax.swing.JLabel UserIcon2;
     private javax.swing.JLabel UserIcon3;
-    private javax.swing.JPanel bgUsuarios;
     private javax.swing.JPanel btnActualizar;
     private javax.swing.JPanel btnCrear;
     private javax.swing.JPanel btnEliminar;
     private javax.swing.JPanel btnEmpleadosPanel;
     private javax.swing.JPanel btnInventarioPanel;
     private javax.swing.JPanel btnListar;
-    private javax.swing.JPanel btnMesasPanel;
-    private javax.swing.JPanel btnMesasPanel1;
-    private javax.swing.JPanel btnMesasPanel2;
     private javax.swing.JPanel btnMesasPanel3;
     private javax.swing.JPanel btnProductosPanel;
     private javax.swing.JPanel btnUsuariosPanel;
@@ -710,9 +755,6 @@ public class Productos extends javax.swing.JFrame {
     private javax.swing.JTextField jTextPrecioProducto;
     private javax.swing.JTextField jTextStockProducto;
     private javax.swing.JPanel panelDatos;
-    private javax.swing.JPanel panelPrincipal;
-    private javax.swing.JPanel panelPrincipal1;
-    private javax.swing.JPanel panelPrincipal2;
     private javax.swing.JPanel panelPrincipal3;
     private javax.swing.JLabel txtActualizar;
     private javax.swing.JLabel txtCrear;
@@ -720,9 +762,6 @@ public class Productos extends javax.swing.JFrame {
     private javax.swing.JLabel txtEmpleadosPanel;
     private javax.swing.JLabel txtInventarioPanel;
     private javax.swing.JLabel txtListar;
-    private javax.swing.JLabel txtMesasPanel;
-    private javax.swing.JLabel txtMesasPanel1;
-    private javax.swing.JLabel txtMesasPanel2;
     private javax.swing.JLabel txtMesasPanel3;
     private javax.swing.JLabel txtNombreProducto;
     private javax.swing.JLabel txtPrecioProducto;
@@ -730,9 +769,6 @@ public class Productos extends javax.swing.JFrame {
     private javax.swing.JLabel txtStockProducto;
     private javax.swing.JLabel txtUsuariosPanel;
     private javax.swing.JLabel txtVentasPanel;
-    private javax.swing.JLabel userName;
-    private javax.swing.JLabel userName1;
-    private javax.swing.JLabel userName2;
     private javax.swing.JLabel userName3;
     // End of variables declaration//GEN-END:variables
 }

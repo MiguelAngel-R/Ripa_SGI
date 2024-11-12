@@ -297,11 +297,16 @@ public class Login extends javax.swing.JFrame {
             resultLabel.setText("Usuario o contraseña invalidos.");
         }
         else{
-            Menu menu = new Menu();  
-            menu.setUsuario(usuario);
-            menu.setUserNameText();
+            Menu.setUsuario(usuario);
+            Menu menu = new Menu();                    
             menu.setVisible(true);
             this.setVisible(false);
+            Mesas.setUsuario(usuario);
+            NuevaVenta.setUsuario(usuario);
+            Productos.setUsuario(usuario);
+            Usuarios.setUsuario(usuario);
+            Empleados.setUsuario(usuario);
+            NuevaVenta.setUsuario(usuario);
         }       
         
                 

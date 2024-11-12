@@ -7,6 +7,7 @@ import ClasesObjeto.Venta;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 
 
 
@@ -67,6 +68,7 @@ public class VentaDAO {
                 //se ejecuta el query con los datos cargados
                 stmt.executeUpdate();
             }
+            JOptionPane.showMessageDialog(null, "La venta se guardo Exitosamente");
         } catch (SQLException ex) {
            ex.printStackTrace(System.out);           
         }finally{

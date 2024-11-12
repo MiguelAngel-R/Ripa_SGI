@@ -20,7 +20,22 @@ public class Menu extends javax.swing.JFrame {
      */
     public Menu() {        
         initComponents();
-        this.setLocationRelativeTo(null);        
+        this.setLocationRelativeTo(null); 
+        setUserNameText();
+    }
+    
+    public static Usuario getUsuario() {
+        return usuario;
+    }
+
+    //metodo set que permite guardar el usuario que inicio sesion
+    public static void setUsuario(Usuario usuario) {
+        Menu.usuario = usuario;
+    }
+    
+    //metodo que permite cargar el nombre de usuario a la interfas
+    public void setUserNameText() {
+        this.userName.setText(this.usuario.getUsuario());
     }
 
     /**
@@ -332,6 +347,9 @@ public class Menu extends javax.swing.JFrame {
         txtProductos1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtProductos1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Productos.png"))); // NOI18N
         txtProductos1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtProductos1MouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtProductos1MouseEntered(evt);
             }
@@ -381,6 +399,9 @@ public class Menu extends javax.swing.JFrame {
         txtEmpleados1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEmpleados1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Empleados.png"))); // NOI18N
         txtEmpleados1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtEmpleados1MouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 txtEmpleados1MouseEntered(evt);
             }
@@ -481,9 +502,9 @@ public class Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_btnInventarioTxt1MouseExited
 
     private void btnMesasTxtMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnMesasTxtMouseClicked
-        Mesas mesas = new Mesas();
-        mesas.setUsuario(usuario);
-        mesas.setUserNameText();
+        Mesas.setUsuario(usuario);
+        Mesas mesas = new Mesas();      
+        
         mesas.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_btnMesasTxtMouseClicked
@@ -532,6 +553,18 @@ public class Menu extends javax.swing.JFrame {
     private void txtEmpleados1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEmpleados1MouseExited
         btnEmpleados.setBackground(new Color(208,230,201));
     }//GEN-LAST:event_txtEmpleados1MouseExited
+
+    private void txtEmpleados1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtEmpleados1MouseClicked
+        Empleados empleados = new Empleados();
+        empleados.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtEmpleados1MouseClicked
+
+    private void txtProductos1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtProductos1MouseClicked
+        Productos productos = new Productos();
+        productos.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_txtProductos1MouseClicked
 
     /**
      * @param args the command line arguments
@@ -594,15 +627,5 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JLabel userName;
     // End of variables declaration//GEN-END:variables
 
-    public Usuario getUsuario() {
-        return usuario;
-    }
-
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
-    }
     
-    public void setUserNameText() {
-        this.userName.setText(this.usuario.getUsuario());
-    }
 }
